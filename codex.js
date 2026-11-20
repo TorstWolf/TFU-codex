@@ -172,15 +172,25 @@
 
     const parent = e.parent && byId.get(e.parent);
 
+    // gallery: [{ src, thumb?, caption }] — opens full size in the lightbox
+    const gallery = e.gallery && e.gallery.length
+      ? `<section class="group"><h2>${esc(e.galleryTitle || "Gallery")} <small>${e.gallery.length}</small></h2>
+          ${e.galleryNote ? `<p class="gallery-note">${inline(e.galleryNote)}</p>` : ""}
+          <div class="gallery">${e.gallery.map((g) => `<figure><button type="button" data-full="${esc(g.src)}" aria-label="View ${esc(g.caption || "picture")} full size"><img src="${esc(g.thumb || g.src)}" alt="${esc(g.caption || "")}" loading="lazy"></button>${g.caption ? `<figcaption>${inline(g.caption)}</figcaption>` : ""}</figure>`).join("")}</div>
+        </section>`
+      : "";
+
     view.innerHTML = `
       <nav class="crumbs" aria-label="Breadcrumb">${crumbs}</nav>
       ${hero}
       <div class="content${facts ? "" : " solo"}">${body}${facts}</div>
+      ${gallery}
       ${childHtml}
       ${relHtml}
       ${parent ? `<a class="up" href="${href(parent.id)}">↑ Back to ${esc(parent.name)}</a>` : ""}
     `;
     view.querySelector(".hero-img")?.addEventListener("click", () => openLightbox(e.image));
+    view.querySelectorAll(".gallery button").forEach((b) => b.addEventListener("click", () => openLightbox(b.dataset.full)));
     document.title = `${e.name} · ${C.title}`;
     renderTree(e);
   }
