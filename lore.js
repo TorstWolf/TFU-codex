@@ -1,5 +1,5 @@
 /* ============================================================
-   TFU — Torstwolfs Fictional Universe
+   TFU — Terra Fracta Universe
    All lore lives in this one file. Sources: TFU_Canon_Lore_Master_Note.md and
    Terra_Fracta_Canon_Military_Reference_Updated.txt (both 20 Nov 2026).
    See README.md for how to add or change entries.
@@ -57,7 +57,7 @@ window.CODEX = {
       logo: "img/brand/tfu-logo.webp",
       theme: "default",
       image: "img/tfu.jpg",
-      tagline: "Torstwolfs Fictional Universe",
+      tagline: "Terra Fracta Universe",
       summary: "Everyday life, advanced technology, magic, interdimensional realms, gods, angels, demons — and threats from outside the universe itself.",
       body: `TFU brings together ordinary civilian life, advanced technology, magic, interdimensional realms, gods, angels, demons, and threats that come from outside the universe. Three main peoples share it:
 
