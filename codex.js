@@ -95,7 +95,7 @@
   function card(e) {
     const n = countDescendants(e.id);
     let thumb;
-    if (e.image) thumb = `<img class="photo" src="${esc(e.image)}" alt="" loading="lazy">${e.emblem ? `<img class="badge" src="${esc(e.emblem)}" alt="">` : ""}`;
+    if (e.image) thumb = `<img class="photo" src="${esc(e.image)}" alt="" loading="lazy">${e.emblem ? `<img class="badge" src="${esc(e.emblem)}" alt="">` : ""}${e.imageWip ? `<span class="wip" title="Placeholder artwork, not final">WIP art</span>` : ""}`;
     else if (e.emblem) thumb = `<img class="mark" src="${esc(e.emblem)}" alt="">`;
     else thumb = `<span class="initials">${esc(initials(e.name))}</span>`;
     return `<a class="card" href="${href(e.id)}" style="${cardStyle(e)}">
@@ -130,6 +130,7 @@
     const watermarkSrc = e.emblem || owner?.emblem;
 
     const hero = `<header class="hero${e.image ? " has-image" : ""}">
+        ${e.image && e.imageWip ? `<span class="wip hero-wip" title="This picture is a placeholder and may change">Work-in-progress artwork</span>` : ""}
         ${e.image ? `<img class="hero-img" src="${esc(e.image)}" alt="${esc(e.name)}" title="View full picture">`
                   : watermarkSrc && !e.emblem ? `<img class="watermark" src="${esc(watermarkSrc)}" alt="">` : ""}
         <div class="hero-body">

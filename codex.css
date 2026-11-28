@@ -210,6 +210,11 @@ section.group > h2 small { font: inherit; color: var(--accent-ink); }
 .up:hover { color: var(--ink); text-decoration: none; }
 
 
+
+/* ---------- work-in-progress artwork ---------- */
+.wip { position: absolute; z-index: 2; top: 10px; right: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; font: 600 11px/1 var(--ui); letter-spacing: .08em; text-transform: uppercase; color: #1b1608; background: #f2c14e; box-shadow: 0 2px 10px rgba(0,0,0,.35); pointer-events: none; }
+.wip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .7; }
+.hero-wip { top: 16px; right: 16px; font-size: 12px; padding: 7px 12px; }
 /* ---------- gallery ---------- */
 .gallery-note { margin: -8px 0 18px; color: var(--muted); font-size: 14px; max-width: 72ch; }
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }

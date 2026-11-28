@@ -47,7 +47,8 @@ window.CODEX = {
   /* Fields: id, parent, type, name, tagline, summary, body, facts, related, image,
      emblem (transparent faction symbol), logo (shown on the entry's own page only, not passed down), theme (one of the themes above),
      status (e.g. "Working name" — shows a small badge for not-yet-final canon),
-     gallery ([{ src, thumb, caption }] — pictures that open full size), galleryTitle, galleryNote */
+     gallery ([{ src, thumb, caption }] — pictures that open full size), galleryTitle, galleryNote,
+     imageWip (true = the image is placeholder art and gets a "Work-in-progress artwork" badge) */
   entries: [
     // =====================================================================
     // THE UNIVERSE
@@ -154,6 +155,7 @@ Each member keeps its own capital. A shared Union seat, [[concord]], has been pr
     },
     {
       id: "wiu-island", parent: "wiu", type: "country", name: "Vesperic Commonwealth",
+      image: "img/wiu-island.jpg", imageWip: true,
       status: "Working name",
       summary: "The WIU member that holds a large island northwest of the mainland.",
       body: `One of the five core members of the [[wiu]], occupying the large island northwest of the mainland. **Vesperic Commonwealth** is the name used on the working map; it is not final yet.
@@ -163,30 +165,35 @@ Its position gives it a maritime role, which is also part of the new map design.
     },
     {
       id: "valedor", parent: "wiu", type: "country", name: "Valedor",
+      image: "img/valedor.jpg", imageWip: true,
       tagline: "The country of poets.",
       summary: "The WIU's country of poets.",
       facts: { "Territory (proposed)": "Southeastern and southern river plains and coast", "Capital (proposed)": "Bellacourt, on river terraces upstream from the coast", "Major city (proposed)": "Clairport, a southern estuary harbor" },
     },
     {
       id: "eisenrhein", parent: "wiu", type: "country", name: "Eisenrhein",
+      image: "img/eisenrhein.jpg", imageWip: true,
       tagline: "Engineering that simply works.",
       summary: "Known for its effective engineering.",
       facts: { "Territory (proposed)": "East-central foothills and river plain", "Capital (proposed)": "Stahlbrück, a river crossing with bridges, rail and engineering works", "Major city (proposed)": "Werkhafen, an eastern estuary port" },
     },
     {
       id: "kriegwald", parent: "wiu", type: "country", name: "Kriegwald",
+      image: "img/kriegwald.jpg", imageWip: true,
       tagline: "Strength in exchange for supply.",
       summary: "The union's military power, which it trades for energy and supplies.",
       facts: { "Territory (proposed)": "Northeastern uplands and the mountain-pass approaches", "Capital (proposed)": "Kronwacht, on a hill above a river crossing", "Major city (proposed)": "Grimmburg, below the northern pass" },
     },
     {
       id: "freymark", parent: "wiu", type: "country", name: "Freymark",
+      image: "img/freymark.jpg", imageWip: true,
       tagline: "The breadbasket of the West.",
       summary: "Rural food producer. Its citizens are armed because of dangerous wildlife.",
       facts: { "Territory (proposed)": "Western slopes, river valleys and the southwestern farm basin", "Capital (proposed)": "Auenburg, at a southwestern river confluence", "Major city (proposed)": "Erntefeld, a fortified river-market city" },
     },
     {
       id: "concord", parent: "wiu", type: "city", name: "Concord",
+      image: "img/concord.jpg", imageWip: true,
       status: "Working proposal",
       tagline: "A seat for the Union, not a sixth country.",
       summary: "The proposed federal capital of the WIU, in a small federal district where Kriegwald, Eisenrhein and Valedor meet.",
@@ -199,6 +206,7 @@ The site is a deliberate compromise: neutral ground with river and rail links, a
     },
     {
       id: "wiu-forces", parent: "wiu", type: "military", name: "WIU Armed Forces",
+      image: "img/gallery/wiu-assault-troops.jpg",
       tagline: "Industry is defense.",
       summary: "Standardized, mass-produced, easy to repair: one cartridge and shared parts across five member states.",
       body: `The Union's military rests on industrial standardization: common ammunition, mass production, field repairability and equipment that works the same in every member state.
@@ -315,6 +323,7 @@ Not to be confused with [[marcus-aurelianus]] of the Imperium.`,
     },
     {
       id: "elven-heartland", parent: "elven-empire", type: "atlas", name: "The Imperial Heartland",
+      image: "img/elven-heartland.jpg", imageWip: true,
       status: "Working proposal",
       tagline: "Towers, forests and skyship docks.",
       summary: "A proposed map of the Empire's Earth-based heartland on the green eastern crescent of the Central Continent.",
@@ -411,6 +420,7 @@ Not to be confused with [[aurelian]], the elven inventor.`,
     },
     {
       id: "imperium-provinces", parent: "imperium-austriacum", type: "atlas", name: "Provinces of the Imperium",
+      image: "img/imperium-provinces.jpg", imageWip: true,
       status: "Working proposal",
       tagline: "Five provinces, one Imperium.",
       summary: "A proposed map of the Imperium's heartland on the southwestern Central Continent: five provinces around the capital, Austrium.",
@@ -565,6 +575,7 @@ The result is a slow fortress-city whose range depends as much on water and refu
     },
     {
       id: "alpine-tribe", parent: "northern-tribes", type: "subfaction", name: "The Alpine Tribe",
+      image: "img/alpine-tribe.jpg", imageWip: true,
       tagline: "Family, endurance, loyalty, warmth.",
       summary: "A wolf-demihuman mountain culture built around communal hot springs and hospitality.",
       body: `The Alpine Tribe is a wolf-demihuman culture in the cold mountains. For them the wolf stands for family, endurance, loyalty and communal warmth, and their central values are survival, discipline, hospitality and community.
@@ -591,6 +602,7 @@ She has long sandy-blonde hair, ice-blue eyes, large wolf ears and one large blo
     },
     {
       id: "jarl-territories", parent: "northern-tribes", type: "atlas", name: "The Seven Jarl Territories",
+      image: "img/jarl-territories.jpg", imageWip: true,
       status: "Working proposal",
       tagline: "Seven Jarls, one king.",
       summary: "A proposed map of the North: seven Jarl territories, the tribes living in them and their principal seats, with Kingshold as the royal capital.",
@@ -615,6 +627,7 @@ Kingshold hosts the king and the meeting of the Jarls; the Highwolf Jarl still r
     },
     {
       id: "northern-forces", parent: "northern-tribes", type: "military", name: "Northern Armed Forces",
+      image: "img/gallery/north-wolf-guard.jpg",
       tagline: "Hold the line. Further north.",
       summary: "Rugged, powerful, simple to repair and dependable in extreme cold, built to support the landship formations.",
       body: `Northern weapons are rugged, powerful and mechanically simple: easy to repair and dependable in extreme cold. The North accepts heavier weapons when reliability and stopping power justify the weight.
@@ -689,6 +702,7 @@ The twelve states keep their own identities while federal institutions coordinat
     },
     {
       id: "solhaven", parent: "southern-federation", type: "city", name: "Solhaven",
+      image: "img/solhaven.jpg", imageWip: true,
       tagline: "Federal capital of the South.",
       summary: "The federal capital of the Southern Federation, inside Verdant Valley Union.",
       body: `Solhaven is the federal capital of the [[southern-federation|Southern Federation]]. It lies within **Verdant Valley Union**, and on the proposed map it is that state's seat as well.
@@ -698,6 +712,7 @@ The working map places it on raised terraces at a river confluence in the green 
     },
     {
       id: "ironspring", parent: "southern-federation", type: "city", name: "Ironspring",
+      image: "img/ironspring.jpg", imageWip: true,
       tagline: "City of the Engineering Academy.",
       summary: "A Southern Federation city, home of Ironspring's Engineering Academy.",
       body: `Ironspring is home to the **Engineering Academy**. Students commute to it from the surrounding villages.
@@ -724,6 +739,7 @@ She commuted to Ironspring for school, and as a young adult she now attends **Ir
     },
     {
       id: "southern-states", parent: "southern-federation", type: "atlas", name: "States of the Federation",
+      image: "img/southern-states.jpg", imageWip: true,
       status: "Working proposal",
       tagline: "Many peoples, one federation.",
       summary: "A proposed map of the twelve member states across the Southern Continent, from the green west to the volcanic east.",
@@ -839,6 +855,7 @@ The proposed regional map puts Mirrortide on a long island just off the southwes
     },
     {
       id: "anomaly-city", parent: "eastern-union", type: "city", name: "The Island City",
+      image: "img/anomaly-city.jpg", imageWip: true,
       status: "Unnamed",
       tagline: "Neon over the water.",
       summary: "A futuristic Japanese-inspired island city in the Eastern Union, where the Anomaly Division has its headquarters.",
@@ -850,6 +867,7 @@ The extranational [[anomaly-division]] keeps its headquarters here.`,
     },
     {
       id: "eastern-city-states", parent: "eastern-union", type: "atlas", name: "City-States of the Union",
+      image: "img/eastern-city-states.jpg", imageWip: true,
       status: "Working proposal",
       tagline: "No city above the others.",
       summary: "A proposed map of the Eastern Union's five principal city-states, with Eastridge as the seat of the shared assembly.",
