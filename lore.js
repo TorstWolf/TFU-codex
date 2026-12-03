@@ -346,6 +346,7 @@ Rivers carry bulk goods, roads serve the Empire's magi-tech vehicles, and skyshi
     },
     {
       id: "elven-forces", parent: "elven-empire", type: "military", name: "Elven Imperial Forces",
+      image: "img/elven-forces.jpg", imageWip: true,
       tagline: "Precision guided by mana.",
       summary: "Magi-tech weapons that fire crystal darts and mana, vehicles that float their own weight, and an air force built around skyships.",
       body: `Elven magi-tech weapons combine physical projectiles with mana amplification. Their "calibers" describe a crystal dart's diameter or a mana emitter's aperture, so they can't be compared directly with human ammunition.
@@ -443,6 +444,7 @@ The five provinces are administrative regions of one Imperium, not separate nati
     },
     {
       id: "imperium-forces", parent: "imperium-austriacum", type: "military", name: "Imperial Legions",
+      image: "img/imperium-forces.jpg", imageWip: true,
       tagline: "Discipline in every shot.",
       summary: "Order, controlled logistics and disciplined combined arms, built on tightly standardized weapon families.",
       body: `The Imperium fights with order, shared components, controlled logistics and disciplined combined arms.
@@ -539,6 +541,7 @@ Conventional northern tanks and aircraft are built to support landship formation
     },
     {
       id: "landship-engineering", parent: "landships", type: "topic", name: "Landship Engineering",
+      image: "img/landship-engineering.jpg", imageWip: true,
       status: "Working estimates",
       tagline: "The numbers behind the fortress-cities.",
       summary: "Size, firepower and supply estimates for the landships. Only the ~70,000-person capacity is canon.",
@@ -593,6 +596,7 @@ Communal hot springs and bathhouses are part of everyday life. They are built fr
     },
     {
       id: "astrid-vael", parent: "alpine-tribe", type: "character", name: "Astrid Vael",
+      image: "img/astrid-vael.jpg", imageWip: true,
       tagline: "Keeper of the springs.",
       summary: "A gentle wolf-demihuman bathhouse keeper of the Alpine Tribe.",
       body: `Astrid works at and keeps one of the [[alpine-tribe|Alpine Tribe]]'s bathhouses. She is gentle, friendly, observant and patient, with a quiet confidence.
@@ -767,6 +771,7 @@ Railways and roads follow the lower valleys and surveyed mountain gaps, never ov
     },
     {
       id: "southern-forces", parent: "southern-federation", type: "military", name: "Federal Armed Forces",
+      image: "img/southern-forces.jpg", imageWip: true,
       tagline: "Many peoples. One cartridge.",
       summary: "Modular weapons, vehicles and aircraft that adapt to every species and body type in the Federation.",
       body: `Southern forces include humans and many kinds of demihumans with different hands, sizes, proportions, claws and wings. Federal equipment is therefore modular: one standard cartridge, adapted to many species and body types.
@@ -890,6 +895,7 @@ The [[anomaly-division]]'s secret headquarters is not marked on this public map.
     },
     {
       id: "eastern-forces", parent: "eastern-union", type: "military", name: "Eastern Union Forces",
+      image: "img/eastern-forces.jpg", imageWip: true,
       tagline: "No two cities fight the same war.",
       summary: "Smart weapons, networked sights, hybrid-electric vehicles, drones and stealth, shared between independent city-states.",
       body: `Eastern forces rely on advanced electronics, networked sights, modular weapons, urban warfare, precision engineering and equipment that every city-state can share.
@@ -1203,6 +1209,7 @@ Humans do have mana; what they lack is the natural ability to manipulate it dire
     },
     {
       id: "military", parent: "tfu", type: "topic", name: "Armies of the World",
+      image: "img/military.jpg", imageWip: true,
       tagline: "Six doctrines, six cartridges.",
       summary: "How the great powers arm themselves: shared vehicle classes and air roles, each faction's standard cartridge, and the old WIU–Elven air war.",
       body: `Each great power fights in its own way. All of them field the same broad classes of equipment, but every faction builds them around its own doctrine.
@@ -1242,6 +1249,7 @@ A typical large battle pitted a smaller force of elite Elven fighters and skyshi
     },
     {
       id: "timeline", parent: "tfu", type: "topic", name: "Timeline",
+      image: "img/timeline.jpg", imageWip: true,
       tagline: "Anchors in deep time.",
       summary: "Key moments, from before the first human to the present day.",
       body: `- **Before the first human:** God creates [[lucian-vayn]] and [[aurelia-vayn]].
@@ -1292,6 +1300,7 @@ A typical large battle pitted a smaller force of elite Elven fighters and skyshi
     },
     {
       id: "halo-off", parent: "tfu", type: "story", name: "Halo Off",
+      image: "img/halo-off.jpg", imageWip: true,
       theme: "cosmos",
       summary: "Aurelia travels Earth with her halo hidden.",
       body: `[[aurelia-vayn]] travels Earth with her halo hidden and meets ordinary people along the way. The first one-shot follows her journey; the next chapter takes her to the beach.`,
