@@ -39,6 +39,11 @@
   const href = (id) => "#/" + encodeURIComponent(id);
   const initials = (name) => name.replace(/^The\s+/i, "").split(/\s+/).filter((w) => /^[\p{L}\p{N}]/u.test(w)).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
 
+  // manga chapters: { title, pages: [...] } or { title, dir, count, ext } for files named 01.webp, 02.webp …
+  const mangaPages = (ch) => ch.pages || Array.from({ length: ch.count }, (_, i) => ch.dir + String(i + 1).padStart(2, "0") + "." + (ch.ext || "webp"));
+  const readHref = (id, ch, page) => `#/${encodeURIComponent(id)}/read/${ch}/${page}`;
+  const readKey = (id, ch) => `codex-read:${id}:${ch}`;
+
   function path(e) {
     const out = [];
     for (let cur = e; cur; cur = cur.parent ? byId.get(cur.parent) : null) {
@@ -181,10 +186,18 @@
         </section>`
       : "";
 
+    // manga: chapters that open in the built-in reader
+    const manga = e.manga && e.manga.length
+      ? `<section class="group manga"><h2>${esc(e.mangaTitle || "Read the manga")} <small>${e.manga.length} ${e.manga.length === 1 ? "chapter" : "chapters"}</small></h2>
+          <div class="manga-list">${e.manga.map((ch, i) => mangaCard(e, ch, i + 1)).join("")}</div>
+        </section>`
+      : "";
+
     view.innerHTML = `
       <nav class="crumbs" aria-label="Breadcrumb">${crumbs}</nav>
       ${hero}
       <div class="content${facts ? "" : " solo"}">${body}${facts}</div>
+      ${manga}
       ${gallery}
       ${childHtml}
       ${relHtml}
@@ -194,6 +207,175 @@
     view.querySelectorAll(".gallery button").forEach((b) => b.addEventListener("click", () => openLightbox(b.dataset.full)));
     document.title = `${e.name} · ${C.title}`;
     renderTree(e);
+  }
+
+  function mangaCard(e, ch, n) {
+    const pages = mangaPages(ch);
+    const saved = Math.min(+(store.get(readKey(e.id, n)) || 0), pages.length);
+    const resume = saved > 1 && saved < pages.length;
+    return `<a class="manga-card" data-ch="${n}" href="${readHref(e.id, n, resume ? saved : 1)}">
+        <img src="${esc(ch.thumb || pages[0])}" alt="" loading="lazy">
+        <span class="meta">
+          <span class="sub">Chapter ${n}</span>
+          <strong>${esc(ch.title)}</strong>
+          <span class="muted">${esc(ch.note || `${pages.length} pages`)}</span>
+          <span class="go">${resume ? `Continue at page ${saved} →` : "Read →"}</span>
+        </span>
+      </a>`;
+  }
+
+  // ---------- manga reader ----------
+  // Lives at #/<entry>/read/<chapter>/<page>. Turning pages replaces that address instead of adding to the
+  // history, so the browser's Back button closes the reader in one step.
+  const R = { el: null, entry: null, ch: 0, pages: [], i: 0, mode: "page", fromPage: false, lastFocus: null, io: null };
+  const readerOpen = () => R.el && !R.el.hidden;
+
+  function buildReader() {
+    const el = document.createElement("div");
+    el.className = "reader";
+    el.hidden = true;
+    el.setAttribute("role", "dialog");
+    el.setAttribute("aria-modal", "true");
+    el.setAttribute("aria-label", "Manga reader");
+    el.innerHTML = `
+      <div class="reader-bar reader-top">
+        <div class="reader-title"><strong></strong><span></span></div>
+        <div class="reader-tools">
+          <button type="button" class="reader-mode" title="Switch between single pages and one long scroll"></button>
+          <button type="button" class="reader-close" aria-label="Close the reader" title="Close (Esc)">✕</button>
+        </div>
+      </div>
+      <div class="reader-stage">
+        <img class="reader-page" alt="" draggable="false">
+        <button type="button" class="reader-zone prev" aria-label="Previous page" tabindex="-1"></button>
+        <button type="button" class="reader-zone next" aria-label="Next page" tabindex="-1"></button>
+      </div>
+      <div class="reader-scroll" hidden></div>
+      <div class="reader-bar reader-bottom">
+        <button type="button" class="reader-btn prev" aria-label="Previous page">‹</button>
+        <input type="range" class="reader-slider" min="1" value="1" aria-label="Page">
+        <span class="reader-count" aria-live="polite"></span>
+        <button type="button" class="reader-btn next" aria-label="Next page">›</button>
+      </div>`;
+    document.body.appendChild(el);
+    R.el = el;
+
+    el.querySelector(".reader-close").addEventListener("click", requestClose);
+    el.querySelector(".reader-mode").addEventListener("click", () => setMode(R.mode === "page" ? "scroll" : "page", true));
+    el.querySelectorAll(".prev").forEach((b) => b.addEventListener("click", () => go(R.i - 1)));
+    el.querySelectorAll(".next").forEach((b) => b.addEventListener("click", () => go(R.i + 1)));
+    el.querySelector(".reader-slider").addEventListener("input", (ev) => go(+ev.target.value - 1));
+
+    // swipe left and right in page mode (one finger only, so pinch-zoom still works)
+    const stage = el.querySelector(".reader-stage");
+    let tx = null, ty = 0;
+    stage.addEventListener("touchstart", (ev) => { tx = ev.touches.length === 1 ? ev.touches[0].clientX : null; ty = ev.touches[0].clientY; }, { passive: true });
+    stage.addEventListener("touchend", (ev) => {
+      if (tx === null || (window.visualViewport && visualViewport.scale > 1.05)) return;
+      const dx = ev.changedTouches[0].clientX - tx, dy = ev.changedTouches[0].clientY - ty;
+      tx = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) go(R.i + (dx < 0 ? 1 : -1));
+    });
+
+    document.addEventListener("keydown", (ev) => {
+      if (!readerOpen()) return;
+      if (ev.key === "Escape") { ev.preventDefault(); requestClose(); return; }
+      if (R.mode !== "page" || ev.target.classList?.contains("reader-slider")) return;
+      const k = ev.key;
+      if (k === "ArrowRight" || k === "PageDown" || k === " " || k === "d" || k === "D") { ev.preventDefault(); go(R.i + 1); }
+      else if (k === "ArrowLeft" || k === "PageUp" || k === "a" || k === "A") { ev.preventDefault(); go(R.i - 1); }
+      else if (k === "Home") { ev.preventDefault(); go(0); }
+      else if (k === "End") { ev.preventDefault(); go(R.pages.length - 1); }
+    });
+  }
+
+  function openReader(e, chNum, page, fromPage) {
+    if (!R.el) buildReader();
+    const ch = e.manga[chNum - 1];
+    const sameChapter = readerOpen() && R.entry === e && R.ch === chNum;
+    R.entry = e; R.ch = chNum; R.pages = mangaPages(ch);
+    R.i = Math.max(0, Math.min(R.pages.length - 1, (page || 1) - 1));
+    if (!sameChapter) {
+      R.fromPage = fromPage;
+      R.lastFocus = document.activeElement;
+      R.el.querySelector(".reader-title strong").textContent = e.name;
+      R.el.querySelector(".reader-title span").textContent = `Chapter ${chNum}: ${ch.title}`;
+      const slider = R.el.querySelector(".reader-slider");
+      slider.max = R.pages.length;
+      const list = R.el.querySelector(".reader-scroll");
+      list.innerHTML = R.pages.map((src, i) => `<img src="${esc(src)}" alt="${esc(`${ch.title}, page ${i + 1} of ${R.pages.length}`)}" data-i="${i}" loading="lazy" decoding="async" width="1086" height="1448">`).join("");
+      R.el.hidden = false;
+      document.documentElement.classList.add("reader-open");
+      const saved = store.get("codex-reader-mode");
+      setMode(saved === "page" || saved === "scroll" ? saved : innerWidth < 700 ? "scroll" : "page", false);
+      R.el.querySelector(".reader-close").focus({ preventScroll: true });
+    }
+    show();
+  }
+
+  function setMode(mode, remember) {
+    R.mode = mode;
+    if (remember) store.set("codex-reader-mode", mode);
+    R.el.classList.toggle("mode-scroll", mode === "scroll");
+    R.el.querySelector(".reader-scroll").hidden = mode !== "scroll";
+    const btn = R.el.querySelector(".reader-mode");
+    btn.textContent = mode === "scroll" ? "Pages" : "Scroll";
+    btn.setAttribute("aria-label", mode === "scroll" ? "Show one page at a time" : "Show all pages in one long scroll");
+    if (R.io) { R.io.disconnect(); R.io = null; }
+    if (mode === "scroll") {
+      const list = R.el.querySelector(".reader-scroll");
+      // the page that crosses the middle of the screen is the current one
+      R.io = new IntersectionObserver((entries) => {
+        for (const en of entries) if (en.isIntersecting) { R.i = +en.target.dataset.i; show(); }
+      }, { root: list, rootMargin: "-45% 0px -45% 0px" });
+      list.querySelectorAll("img").forEach((img) => R.io.observe(img));
+      requestAnimationFrame(() => list.querySelector(`img[data-i="${R.i}"]`)?.scrollIntoView({ block: "start" }));
+    }
+    show();
+  }
+
+  function go(i) {
+    if (i < 0 || i >= R.pages.length) return;
+    R.i = i;
+    if (R.mode === "scroll") R.el.querySelector(`.reader-scroll img[data-i="${i}"]`)?.scrollIntoView({ block: "start", behavior: "smooth" });
+    show();
+  }
+
+  function show() {
+    const n = R.pages.length, i = R.i;
+    if (R.mode === "page") {
+      const img = R.el.querySelector(".reader-page");
+      img.src = R.pages[i];
+      img.alt = `${R.entry.manga[R.ch - 1].title}, page ${i + 1} of ${n}`;
+      for (const j of [i + 1, i + 2, i - 1]) if (j >= 0 && j < n) new Image().src = R.pages[j]; // preload neighbours
+    }
+    R.el.querySelector(".reader-count").textContent = `${i + 1} / ${n}`;
+    R.el.querySelector(".reader-slider").value = i + 1;
+    R.el.querySelectorAll(".prev").forEach((b) => (b.disabled = i === 0));
+    R.el.querySelectorAll(".next").forEach((b) => (b.disabled = i === n - 1));
+    store.set(readKey(R.entry.id, R.ch), String(i + 1));
+    const target = readHref(R.entry.id, R.ch, i + 1);
+    if (location.hash !== target) history.replaceState(null, "", target);
+  }
+
+  function closeReader() {
+    if (!readerOpen()) return;
+    R.el.hidden = true;
+    document.documentElement.classList.remove("reader-open");
+    if (R.io) { R.io.disconnect(); R.io = null; }
+    R.el.querySelector(".reader-scroll").innerHTML = "";
+    // the chapter card now offers to continue where the reader stopped
+    const card = document.querySelector(`.manga-card[data-ch="${R.ch}"]`);
+    if (card && R.entry) {
+      card.outerHTML = mangaCard(R.entry, R.entry.manga[R.ch - 1], R.ch);
+      document.querySelector(`.manga-card[data-ch="${R.ch}"]`)?.focus({ preventScroll: true });
+    } else R.lastFocus?.focus?.({ preventScroll: true });
+  }
+
+  // opened from the entry page: step back in the history; opened from a link: just show the entry page
+  function requestClose() {
+    if (R.fromPage) history.back();
+    else { history.replaceState(null, "", href(R.entry.id)); closeReader(); }
   }
 
   // ---------- lightbox ----------
@@ -291,8 +473,24 @@
 
   // ---------- routing ----------
   const currentId = () => decodeURIComponent(location.hash.replace(/^#\/?/, ""));
+  let shownId = null; // the entry currently drawn in the page
   function route() {
-    render(currentId());
+    const raw = currentId();
+    const m = raw.match(/^(.+)\/read\/(\d+)(?:\/(\d+))?$/);
+    const id = m ? m[1] : raw;
+    const e = byId.get(id);
+    if (m && e && e.manga && e.manga[+m[2] - 1]) {
+      const fromPage = shownId === id;
+      if (!fromPage) { render(id); shownId = id; window.scrollTo(0, 0); }
+      openReader(e, +m[2], +(m[3] || 1), fromPage);
+      return;
+    }
+    if (readerOpen()) {
+      closeReader();
+      if (id === shownId) return; // Back from the reader: keep the page where it was
+    }
+    render(id);
+    shownId = id;
     window.scrollTo(0, 0);
   }
 

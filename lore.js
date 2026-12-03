@@ -48,7 +48,8 @@ window.CODEX = {
      emblem (transparent faction symbol), logo (shown on the entry's own page only, not passed down), theme (one of the themes above),
      status (e.g. "Working name" — shows a small badge for not-yet-final canon),
      gallery ([{ src, thumb, caption }] — pictures that open full size), galleryTitle, galleryNote,
-     imageWip (true = the image is placeholder art and gets a "Work-in-progress artwork" badge) */
+     imageWip (true = the image is placeholder art and gets a "Work-in-progress artwork" badge),
+     manga ([{ title, dir, count, thumb, note }] — chapters read in the built-in reader; pages are dir + 01.webp, 02.webp …), mangaTitle */
   entries: [
     // =====================================================================
     // THE UNIVERSE
@@ -1303,8 +1304,14 @@ A typical large battle pitted a smaller force of elite Elven fighters and skyshi
       image: "img/halo-off.jpg", imageWip: true,
       theme: "cosmos",
       summary: "Aurelia travels Earth with her halo hidden.",
-      body: `[[aurelia-vayn]] travels Earth with her halo hidden and meets ordinary people along the way. The first one-shot follows her journey; the next chapter takes her to the beach.`,
-      facts: { Lead: "[[aurelia-vayn]]", Format: "Full-color one-shots" },
+      body: `[[aurelia-vayn]] travels Earth with her halo hidden and meets ordinary people along the way. The first one-shot follows her journey; the next chapter takes her to the beach.
+
+**Chapter 1: Halo Off.** Humans have become interesting again, so Aurelia leaves her brother's library for some field research. [[lucian-vayn]] reminds her of three rules: no miracles in public, no revealing herself, no creating cults. Halo off, she lands in a seaside city, discovers crêpes, chases a cat that ran off with a crying girl's lucky charm, loses to a claw machine, and helps the girl find her courage at a rhythm game before writing the first page of her Earth travel diary.`,
+      facts: { Lead: "[[aurelia-vayn]]", Format: "Full-color one-shots", Chapters: "1, read it below" },
+      mangaTitle: "Read the manga",
+      manga: [
+        { title: "Halo Off", dir: "img/manga/halo-off/ch1/", count: 23, thumb: "img/manga/halo-off/ch1/cover-thumb.webp", note: "Cover, 21 pages and the end page" },
+      ],
     },
     {
       id: "wandering-knight-story", parent: "tfu", type: "story", name: "Wandering Knight Lucian Vayn",
