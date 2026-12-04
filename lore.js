@@ -1301,7 +1301,7 @@ A typical large battle pitted a smaller force of elite Elven fighters and skyshi
     },
     {
       id: "halo-off", parent: "tfu", type: "story", name: "Halo Off",
-      image: "img/halo-off.jpg", imageWip: true,
+      image: "img/halo-off-banner.jpg",
       theme: "cosmos",
       summary: "Aurelia travels Earth with her halo hidden.",
       body: `[[aurelia-vayn]] travels Earth with her halo hidden and meets ordinary people along the way. The first one-shot follows her journey; the next chapter takes her to the beach.
