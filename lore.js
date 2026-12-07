@@ -923,6 +923,7 @@ The extranational [[anomaly-division]] keeps its headquarters here; no public ma
     },
     {
       id: "shiosaki", parent: "eastern-union", type: "city", name: "Shiosaki",
+      image: "img/shiosaki.jpg", imageWip: true,
       tagline: "The island next door.",
       summary: "An island city next to Mirrortide, home of the goddess Shizuka.",
       body: `Shiosaki is a neighbouring island city of [[oranjii-town|Mirrortide]], a community of its own rather than a district of Mirrortide. Its local goddess is [[shizuka]].
