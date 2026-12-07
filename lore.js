@@ -1,7 +1,7 @@
 /* ============================================================
    TFU — Terra Fracta Universe
-   All lore lives in this one file. Sources: TFU_Canon_Lore_Master_Note.md and
-   Terra_Fracta_Canon_Military_Reference_Updated.txt (both 20 Nov 2026).
+   All lore lives in this one file. Sources: TFU_Canon_Lore_Master_Note_Updated.md (7 Dec 2026) and
+   Terra_Fracta_Canon_Military_Reference_Updated.txt (20 Nov 2026).
    See README.md for how to add or change entries.
    ============================================================ */
 window.CODEX = {
@@ -71,11 +71,14 @@ Species and nationality are different things: the [[northern-tribes|Northern Tri
 
 The world has five continents, Western, Central, Northern, Southern and Eastern, separated by oceans and capped by ice at both poles. Central seas make north–south warfare difficult, and mountain ranges and rivers form important borders.
 
-**The present day** has no major international wars. Internal feuds trouble the [[southern-federation|Southern Federation]], the [[eastern-union|Eastern Union]] and the [[imperium-austriacum]], and covert operations against [[anomalies]] continue in the shadows.`,
+**The calendar.** Years are counted in **Gate Reckoning (GR)**, from the closing of the original gate to [[hell]] at the end of the War of the Last Gate. The present is **1678 GR**. See [[timeline]].
+
+**The present day** has no major international wars; the last world war ended in 1560 GR with no real winner. Internal feuds trouble the [[southern-federation|Southern Federation]], the [[eastern-union|Eastern Union]] and the [[imperium-austriacum]], and covert operations against [[anomalies]] continue in the shadows.`,
       facts: {
         Continents: "5 — [[western-continent|Western]], [[central-continent|Central]], [[northern-continent|Northern]], [[southern-continent|Southern]], [[eastern-continent|Eastern]]",
         Peoples: "Humans, elves, demihumans",
         "Space travel": "Solar-system colonies; FTL is impossible",
+        "Current year": "1678 GR (Gate Reckoning)",
         "Present era": "No major international wars",
       },
     },
@@ -101,8 +104,10 @@ It has the fewest demihumans of any continent. East of it lies the [[central-con
       summary: "Home of the Elven Empire and, to its south, the Imperium Austriacum: old rivals over land, space and resources.",
       body: `The Central Continent is home to two great powers: the [[elven-empire|Elven Empire]], east of the [[wiu]], and south of it the [[imperium-austriacum]].
 
-Their old rivalry over land, space and resources shaped the continent's history and helped push the elves toward unification.`,
-      facts: { "Major powers": "[[elven-empire]], [[imperium-austriacum]]" },
+Their old rivalry over land, space and resources shaped the continent's history and helped push the elves toward unification.
+
+In the middle of the continent lies the great inland **Concordant Sea**. The original gate to [[hell]] stood where it lies now; its name commemorates the struggle of everyone on Terra to close that gate.`,
+      facts: { "Major powers": "[[elven-empire]], [[imperium-austriacum]]", "Inland sea": "The Concordant Sea, site of the original Hell gate" },
     },
     {
       id: "northern-continent", parent: "tfu", type: "continent", name: "Northern Continent",
@@ -149,61 +154,76 @@ The East trades with the South and sometimes with the North.`,
       summary: "A union of five human-majority countries, each with its own culture, from poetic to practical.",
       body: `The WIU is a union of several human-majority countries, not one uniform nation. Its member cultures range from romantic to practical.
 
-Its core is made up of exactly five countries: an island nation northwest of the mainland, plus [[valedor]], [[eisenrhein]], [[kriegwald]] and [[freymark]] on the mainland.
+Its core is made up of exactly five countries: the [[wiu-island|Vesperic Commonwealth]] on a large island northwest of the mainland, plus [[valedor]], [[eisenrhein]], the [[kriegwald|Kriegwald Directorate]] and [[freymark]] on the mainland.
 
-Each member keeps its own capital. A shared Union seat, [[concord]], has been proposed for the map that is still being drawn.`,
-      facts: { Abbreviation: "WIU", Members: "5 countries", Peoples: "Human-majority" },
+**A growing union.** The WIU began as cooperation between sovereign states and takes on more authority as it ages; it is still becoming more united, not a finished merger. Each member keeps its own capital and its own national currency, and alongside them the members use a shared **Union currency**. Companies can exchange it at a bank for their national currency or spend it in other member countries. More and more, the Union takes responsibility for its members, including diplomacy: **Union embassies** represent all five abroad. The capital is [[concord]].
+
+**Industry.** Steel, chemicals, brass, copper, technology and a space industry are all at home in the WIU. Each member has its own focus (see the countries below), but these are concentrations, not monopolies; raw materials such as copper are traded and imported too. The space industry serves the solar-system colonies; there is no faster-than-light travel.
+
+The Union's full constitution, its banking and military arrangements and the legal status of Concord's district are still open.`,
+      facts: { Abbreviation: "WIU", Members: "5 countries", Capital: "[[concord]]", Currency: "National currencies plus a shared Union currency", Peoples: "Human-majority" },
     },
     {
       id: "wiu-island", parent: "wiu", type: "country", name: "Vesperic Commonwealth",
       image: "img/wiu-island.jpg", imageWip: true,
-      status: "Working name",
-      summary: "The WIU member that holds a large island northwest of the mainland.",
-      body: `One of the five core members of the [[wiu]], occupying the large island northwest of the mainland. **Vesperic Commonwealth** is the name used on the working map; it is not final yet.
+      tagline: "The Union's shipwrights and spacefarers.",
+      summary: "The WIU's island member northwest of the mainland: shipbuilding, electronics and the Union's space industry.",
+      body: `One of the five core members of the [[wiu]], occupying the large island northwest of the mainland.
 
-Its position gives it a maritime role, which is also part of the new map design.`,
-      facts: { Territory: "The large northwestern island", "Capital (proposed)": "Port Vesper, on the sheltered southeastern coast", "Major city (proposed)": "Northwatch, a northern natural harbor" },
+**Industry.** Space industry, shipbuilding, electronics and maritime technology. **Port Vesper** handles spacecraft assembly and integration, space logistics and shipyards; **Northwatch** makes tracking, communications and navigation equipment. Where spacecraft are launched hasn't been decided, but never from a dense city centre.`,
+      facts: { Territory: "The large northwestern island", Capital: "Port Vesper, on the sheltered southeastern coast", "Major city": "Northwatch, a northern natural harbor", Industry: "Space, shipbuilding, electronics, maritime technology" },
     },
     {
       id: "valedor", parent: "wiu", type: "country", name: "Valedor",
       image: "img/valedor.jpg", imageWip: true,
       tagline: "The country of poets.",
-      summary: "The WIU's country of poets.",
-      facts: { "Territory (proposed)": "Southeastern and southern river plains and coast", "Capital (proposed)": "Bellacourt, on river terraces upstream from the coast", "Major city (proposed)": "Clairport, a southern estuary harbor" },
+      summary: "The WIU's country of poets, and its home of precision instruments.",
+      body: `Valedor is the [[wiu]]'s country of poets.
+
+**Industry.** Precision technology, civilian electronics, copper and brass instruments, specialist chemicals and cultural manufacturing. **Bellacourt** focuses on research, instruments and precision technology; **Clairport** on specialist manufacturing, printing materials and maritime exports.`,
+      facts: { Territory: "Southeastern and southern river plains and coast", Capital: "Bellacourt, on river terraces upstream from the coast", "Major city": "Clairport, a southern estuary harbor", Industry: "Precision technology, electronics, instruments" },
     },
     {
       id: "eisenrhein", parent: "wiu", type: "country", name: "Eisenrhein",
       image: "img/eisenrhein.jpg", imageWip: true,
       tagline: "Engineering that simply works.",
-      summary: "Known for its effective engineering.",
-      facts: { "Territory (proposed)": "East-central foothills and river plain", "Capital (proposed)": "Stahlbrück, a river crossing with bridges, rail and engineering works", "Major city (proposed)": "Werkhafen, an eastern estuary port" },
+      summary: "Known for its effective engineering: the WIU's steel, copper and heavy-machinery heartland.",
+      body: `Eisenrhein is known for engineering that simply works.
+
+**Industry.** Steelmaking, copper refining, brass production, heavy machinery and industrial technology. **Stahlbrück** is the centre of metalworking and machinery; **Werkhafen** handles refining, bulk materials, chemicals and export industries.`,
+      facts: { Territory: "East-central foothills and river plain", Capital: "Stahlbrück, a river crossing with bridges, rail and engineering works", "Major city": "Werkhafen, an eastern estuary port", Industry: "Steel, copper, brass, heavy machinery" },
     },
     {
-      id: "kriegwald", parent: "wiu", type: "country", name: "Kriegwald",
+      id: "kriegwald", parent: "wiu", type: "country", name: "Kriegwald Directorate",
       image: "img/kriegwald.jpg", imageWip: true,
       tagline: "Strength in exchange for supply.",
       summary: "The union's military power, which it trades for energy and supplies.",
-      facts: { "Territory (proposed)": "Northeastern uplands and the mountain-pass approaches", "Capital (proposed)": "Kronwacht, on a hill above a river crossing", "Major city (proposed)": "Grimmburg, below the northern pass" },
+      body: `The Kriegwald Directorate is the [[wiu]]'s military power, which it trades for energy and supplies.
+
+**Industry.** Defense manufacturing, armored steel, brass components, military electronics and industrial chemicals. **Grimmburg** does heavy fabrication and armored components; **Kronwacht** precision production, electronics and defense coordination.`,
+      facts: { Territory: "Northeastern uplands and the mountain-pass approaches", Capital: "Kronwacht, on a hill above a river crossing", "Major city": "Grimmburg, below the northern pass", Industry: "Defense, armored steel, military electronics" },
     },
     {
       id: "freymark", parent: "wiu", type: "country", name: "Freymark",
       image: "img/freymark.jpg", imageWip: true,
       tagline: "The breadbasket of the West.",
       summary: "Rural food producer. Its citizens are armed because of dangerous wildlife.",
-      facts: { "Territory (proposed)": "Western slopes, river valleys and the southwestern farm basin", "Capital (proposed)": "Auenburg, at a southwestern river confluence", "Major city (proposed)": "Erntefeld, a fortified river-market city" },
+      body: `Freymark is the [[wiu]]'s rural food producer, and its citizens are armed because of dangerous wildlife.
+
+**Industry.** Agricultural machinery, fertilizers and agricultural chemicals, food processing and bio-based materials. **Auenburg** makes farm machinery and chemicals; **Erntefeld** handles food processing, repair workshops and rural supplies.`,
+      facts: { Territory: "Western slopes, river valleys and the southwestern farm basin", Capital: "Auenburg, at a southwestern river confluence", "Major city": "Erntefeld, a river-market city", Industry: "Farm machinery, agrochemicals, food processing" },
     },
     {
       id: "concord", parent: "wiu", type: "city", name: "Concord",
       image: "img/concord.jpg", imageWip: true,
-      status: "Working proposal",
       tagline: "A seat for the Union, not a sixth country.",
-      summary: "The proposed federal capital of the WIU, in a small federal district where Kriegwald, Eisenrhein and Valedor meet.",
-      body: `Concord is the proposed shared seat of the [[wiu]]. It sits in a small **Concord Federal District** around an inland river confluence on the eastern side of the mountains, where [[kriegwald]], [[eisenrhein]] and [[valedor]] meet. The district is governed at Union level: it is **not a sixth country** and not part of any member's territory.
+      summary: "The capital of the WIU, at an inland river confluence where Kriegwald, Eisenrhein and Valedor meet.",
+      body: `Concord is the capital of the [[wiu]]. Its civic core stands on high river terraces at an inland confluence on the eastern side of the mountains, near where the [[kriegwald|Kriegwald Directorate]], [[eisenrhein]] and [[valedor]] meet.
 
-It would host the Union assembly, treaty administration, the joint transport and industrial standards offices, and diplomatic missions. That does not yet mean a full federal constitution, a common currency or a unified command over every member's army.
+A neutral federal district that would not be a sixth country has been proposed for it, but the district's exact legal status hasn't been decided yet.
 
-The site is a deliberate compromise: neutral ground with river and rail links, away from an exposed coast, but not equally close to every member. Delegates from the [[wiu-island|island]] arrive by ship and continue inland by rail.`,
-      facts: { Role: "Proposed Union capital", District: "Concord Federal District", Borders: "[[kriegwald]], [[eisenrhein]], [[valedor]]" },
+On the map, a river route runs toward Werkhafen, north–south railways connect the eastern members, and a pass route leads across the mountains to [[freymark]].`,
+      facts: { Role: "Capital of the WIU", Location: "Near [[kriegwald]], [[eisenrhein]] and [[valedor]]", "District status": "Not decided yet" },
     },
     {
       id: "wiu-forces", parent: "wiu", type: "military", name: "WIU Armed Forces",
@@ -268,7 +288,7 @@ Rugged conventional aircraft built in large numbers, repaired fast and backed by
       image: "img/elven-empire.jpg",
       tagline: "An empire across dimensions.",
       summary: "The unified elven tribes. An interdimensional empire powered by mana crystals, magi-tech and skyships.",
-      body: `Elves once lived in separate tribes, and expansion and war involving humans and demihumans devastated them. The future [[emperor]] travelled among those peoples, learned from them, and then united the elven tribes.
+      body: `Elves once lived in separate tribes, and expansion and war involving humans and demihumans devastated them. The future Emperor, [[emperor|Aetharion Vaelthar]], travelled among those peoples, learned from them, and then united the elven tribes.
 
 The historical rivalry with the [[imperium-austriacum]] was about **land, space and resources**, not racial hatred, and that pressure helped drive elven unification. Since then the Empire has become interdimensional, and it now cares more about other magical realms than about conquering Earth.
 
@@ -279,14 +299,16 @@ Elves have no major shared religion, though some see the Emperor as godlike beca
       related: ["imperium-austriacum"],
     },
     {
-      id: "emperor", parent: "elven-empire", type: "character", name: "Emperor of Elvenkind",
+      id: "emperor", parent: "elven-empire", type: "character", name: "Aetharion Vaelthar",
       image: "img/emperor.jpg",
       tagline: "The eldest living elf.",
       summary: "Ancient, kind and wise. Unifier and ruler of the interdimensional Empire.",
       body: `The Emperor is ancient, kind and wise. He is the eldest living elf and existed before the ancient human civilizations. He travelled among humans and demihumans before he united the elven tribes.
 
-He rules the interdimensional Empire and is the adoptive father of [[lillith]] and [[victoria]]. His personal name is not known.`,
-      facts: { Role: "Ruler of the Elven Empire", Children: "[[lillith]], [[victoria]] (adopted)" },
+He rules the interdimensional Empire and is the adoptive father of [[lillith]] and [[victoria]]. His name is **Aetharion Vaelthar**; formally, His Imperial Majesty Aetharion Vaelthar, Emperor of Elvenkind. That doesn't make the throne hereditary, and his daughters don't have to share his surname.
+
+On Earth he holds court in Aelvaris (see [[elven-heartland]]).`,
+      facts: { Title: "His Imperial Majesty, Emperor of Elvenkind", Role: "Ruler of the Elven Empire", Seat: "Aelvaris (on Earth)", Children: "[[lillith]], [[victoria]] (adopted)" },
     },
     {
       id: "lillith", parent: "elven-empire", type: "character", name: "Lillith",
@@ -295,7 +317,7 @@ He rules the interdimensional Empire and is the adoptive father of [[lillith]] a
       summary: "Leader of the Empire's ground forces. An obsessive strategist, and just as obsessive in love.",
       body: `Lillith is the Emperor's adopted daughter and [[victoria]]'s older sister. She has existed since around the Fall of Rome and leads the imperial ground forces.
 
-She is an obsessive strategist, and just as obsessive in love: when she wants someone, she pursues them intensely. Only the [[emperor]] can restrain her.
+She is an obsessive strategist, and just as obsessive in love: when she wants someone, she pursues them intensely. Only the Emperor, [[emperor|Aetharion Vaelthar]], can restrain her.
 
 She is the main lead of [[emperors-blade]].`,
       facts: { Appearance: "White hair, red eyes", Role: "Leader of ground forces", Weapon: "**Oathblade**: ceremonial saber with a pale-silver blade, black hilt, and runes that channel the elements" },
@@ -305,7 +327,7 @@ She is the main lead of [[emperors-blade]].`,
       image: "img/victoria.jpg",
       tagline: "The shining star of the Empire.",
       summary: "Leader of the skyship fleet, elite sniper and the Empire's favourite negotiator.",
-      body: `Victoria is [[lillith]]'s younger sister and the [[emperor]]'s adopted daughter. She was born shortly before the founding of the Templars.
+      body: `Victoria is [[lillith]]'s younger sister and the adopted daughter of the Emperor, [[emperor|Aetharion Vaelthar]]. She was born shortly before the founding of the Templars.
 
 She commands the skyship fleet and is an ace marksman and elite sniper. Sociable, playful and widely admired, she is the Empire's public symbol, its "shining star", and is often the first one sent to negotiate.
 
@@ -325,25 +347,24 @@ Not to be confused with [[marcus-aurelianus]] of the Imperium.`,
     {
       id: "elven-heartland", parent: "elven-empire", type: "atlas", name: "The Imperial Heartland",
       image: "img/elven-heartland.jpg", imageWip: true,
-      status: "Working proposal",
       tagline: "Towers, forests and skyship docks.",
-      summary: "A proposed map of the Empire's Earth-based heartland on the green eastern crescent of the Central Continent.",
-      body: `This regional map covers only the Empire's **Earth-based heartland**, not the whole interdimensional Empire. The cities, placements and borders below are new working proposals. The Empire is one polity: its cities are not member countries like those of the [[wiu]].
+      summary: "The Empire's Earth-based heartland on the green eastern crescent of the Central Continent, with its capital Aelvaris and the gateway city Elyndor.",
+      body: `This covers only the Empire's **Earth-based heartland**, not the whole interdimensional Empire. The Empire is one polity: its cities are not member countries like those of the [[wiu]].
 
-The heartland lies on the green eastern crescent of the [[central-continent]]: wooded river basins, a long eastern mountain arc, an inner coast facing west, northern uplands and a southern coastal approach. Its exact border with the neighboring lands is still open.
+The heartland lies on the green eastern crescent of the [[central-continent]]: wooded river basins, a long eastern mountain arc, an inner coast facing west, northern uplands and a southern coastal approach. Its borders follow the latest maps.
 
-**Proposed cities**
+**Cities**
 
-- **Aelvaris**: imperial capital and court, on high terraces at a river confluence in the central wooded basin. The proposed seat of the [[emperor]] on Earth, though not of every imperial office across the dimensions.
-- **Caelora**: the main northern skyship port and coastal trading city, where sea freight and skyship cargo meet.
-- **Ilyrion**: magi-tech manufacturing and technical schools, at an eastern foothill river crossing below a mountain pass. Not the site of [[aurelian]]'s secret workshop.
-- **Sylvaris**: a forest-edge market town and civilian supply center in the southwest.
-- **Veyrath**: a southwestern frontier city and logistics base for the ground forces. Its defenses reflect old rivalries, not a current war.
-- **Thalanor**: a southern coastal port at the end of the mountain arc.
-- **Elyndor**: the interdimensional gateway city, with gate yards, customs and staging grounds. It is not a separate dimension itself.
+- **Aelvaris**: the Earth-based imperial capital and seat of the court of [[emperor|Aetharion Vaelthar]], on high terraces at a river confluence in the central wooded basin. Not every imperial office across the dimensions sits here.
+- **Caelora**: a northern port on a sheltered inner-coast harbor, with mooring terraces above it. Its fleet facilities suit [[victoria]]'s skyship fleet, though they are not her only base.
+- **Ilyrion**: an eastern foothill river crossing below a mountain pass.
+- **Sylvaris**: on the southwestern forest edge, where two rivers meet.
+- **Veyrath**: on raised ground on the southwestern frontier, above a narrow river and pass corridor. It supports [[lillith]]'s ground forces without being her permanent home.
+- **Thalanor**: on a protected southern bay at the end of the mountain arc.
+- **Elyndor**: the gateway city, a large city built around the interdimensional gate, with many airports and logistics stations. It lies on a broad southeastern terrace, apart from the capital. How much the gate can carry, and where it leads, isn't specified.
 
-Rivers carry bulk goods, roads serve the Empire's magi-tech vehicles, and skyships link places across difficult terrain. The architecture is that of a modern magical civilization: elegant towers, crystal power lines, workshops and skyship docks among forests and farmland, not only temples and treehouses.`,
-      facts: { Capital: "Aelvaris (proposed)", Gateway: "Elyndor (proposed)", "Skyship port": "Caelora (proposed)" },
+Rivers carry bulk goods; roads and ground vehicles link the towns, and skyships cross difficult terrain. The architecture is that of a modern magical civilization: elegant towers, crystal power lines, workshops and skyship docks among forests and farmland, not only temples and treehouses.`,
+      facts: { Capital: "Aelvaris", Gateway: "Elyndor", Cities: "7" },
     },
     {
       id: "elven-forces", parent: "elven-empire", type: "military", name: "Elven Imperial Forces",
@@ -406,8 +427,20 @@ Mana-powered and built around skyships; conventional fuel isn't needed. The doct
       summary: "A Neo-Roman continuation, led by a humble philosopher-warlord.",
       body: `The Imperium Austriacum is a Neo-Roman continuation led by [[marcus-aurelianus]].
 
-It was historically a natural rival of the [[elven-empire|Elven Empire]] over territory and resources. That rivalry helped push the elves toward unification; racism is not where it began. Today the Imperium deals with internal feuds rather than any major international war.`,
-      facts: { Leader: "[[marcus-aurelianus]]", Placement: "South of the [[wiu]] and [[elven-empire]]", Present: "Internal feuds" },
+It was historically a natural rival of the [[elven-empire|Elven Empire]] over territory and resources. That rivalry helped push the elves toward unification; racism is not where it began. Today the Imperium deals with internal feuds rather than any major international war.
+
+**Government.** The Imperium is divided into five provinces, each with a governor; the **Senate** in the capital, Austrium, decides who succeeds to a governorship. The state runs through seven institutions:
+
+- **Imperial Chancery:** coordinates the Emperor, the Senate and the provincial governments, and records and passes on their decisions.
+- **Aerarium Imperiale** (Imperial Treasury): taxes, budgets, public salaries and state spending.
+- **Imperial Courts:** civil and criminal justice, appeals and disputes over jurisdiction.
+- **Office of Public Works and Transport:** roads, railways, airports, irrigation and waterworks.
+- **Civil Administration:** education, public health, records, municipal services and local public order.
+- **Imperial Defense Command:** military command, defense planning and logistics.
+- **Office of Foreign Affairs and Customs:** diplomacy, trade agreements and border crossings.
+
+How imperial succession works hasn't been set. See [[imperium-provinces]] for the provinces and their governors.`,
+      facts: { Leader: "[[marcus-aurelianus]]", Capital: "Austrium", Provinces: "5", Placement: "South of the [[wiu]] and [[elven-empire]]", Present: "Internal feuds" },
       related: ["elven-empire"],
     },
     {
@@ -423,25 +456,26 @@ Not to be confused with [[aurelian]], the elven inventor.`,
     {
       id: "imperium-provinces", parent: "imperium-austriacum", type: "atlas", name: "Provinces of the Imperium",
       image: "img/imperium-provinces.jpg", imageWip: true,
-      status: "Working proposal",
       tagline: "Five provinces, one Imperium.",
-      summary: "A proposed map of the Imperium's heartland on the southwestern Central Continent: five provinces around the capital, Austrium.",
-      body: `The Imperium's heartland lies on the orange-gold southwestern part of the [[central-continent]]: an arid interior, irregular northern bays, a southern mountain belt and greener western and southern edges, opening east toward the [[elven-empire|Elven Empire]]. The provinces, cities and borders below are new working proposals.
+      summary: "The Imperium's five provinces on the southwestern Central Continent, their seats and governors, around the capital, Austrium.",
+      body: `The Imperium's heartland lies on the orange-gold southwestern part of the [[central-continent]]: an arid interior, irregular northern bays, a southern mountain belt and greener western and southern edges, opening east toward the [[elven-empire|Elven Empire]]. Its borders follow the latest maps.
 
-The five provinces are administrative regions of one Imperium, not separate nations. No constitution, succession law or named governors are set yet, and the Imperium's internal feuds stay in the background without a rebellion in any particular province.
+The five provinces are administrative regions of one Imperium, not separate nations. Each has a governor, and the **Senate** in Austrium decides who succeeds to a governorship; that doesn't make governorships hereditary. The Imperium's internal feuds stay in the background, with no rebellion in any particular province.
 
-**Proposed provinces**
+**Provinces**
 
-- **Austriaca**: the central river basin and its irrigated terraces. Its seat **Austrium** is also the imperial capital.
-- **Occidentalis**: western foothills and coastal valleys, seat **Valeria**, at a river crossing below the western passes.
-- **Montana**: the southern mountain belt and its valleys, seat **Castrum Montis**, in a sheltered valley below a pass.
-- **Orientalis**: the eastern river corridor toward the Elven Empire, seat **Porta Orientis**, a fortified crossing with customs houses and markets. A historic strategic site, not a sign of present war.
-- **Arida**: the dry northern interior, seat **Solis**, beside a river-fed basin at the desert's edge.
+- **Austriaca**: the central river basin and its irrigated terraces. Seat: **Austrium**, also the imperial capital, on a defensible civic hill at a river confluence. Governor: **Lucius Cassian Varro**.
+- **Occidentalis**: western foothills and coastal valleys. Seat: **Valeria**, at a river crossing below the western passes. Governor: **Octavia Marcellina**.
+- **Montana**: the southern mountain belt and its valleys. Seat: **Castrum Montis**, in a broad sheltered valley below a pass. Governor: **Gaius Valerius Severin**.
+- **Orientalis**: the eastern river corridor toward the Elven Empire. Seat: **Porta Orientis**, a fortified river crossing on the land approach to the Elves. Governor: **Aelia Sabina Corvina**.
+- **Arida**: the dry northern interior. Seat: **Solis**, beside a dependable river-fed oasis basin at the desert's edge. Governor: **Titus Flavian Nerva**.
 
-**Ports:** **Portus Occidens**, a western estuary harbor, and **Portus Australis**, a bay south of the mountains linked to Castrum Montis by a valley route.
+The governors' personalities, factions and terms of office haven't been developed yet.
 
-**Austrium** is the proposed seat of [[marcus-aurelianus]]: a civic core on terraces above a river confluence, with a palace, forum and assembly buildings, and docks and neighborhoods on the lower ground. It is a modern industrial city where rail stations, factories and waterworks stand beside arches, colonnades and domes in burgundy and gold. Roman-inspired, but not ancient Rome.`,
-      facts: { Capital: "Austrium (proposed)", Provinces: "5 (proposed)", Ports: "Portus Occidens, Portus Australis (proposed)" },
+**Ports:** **Portus Occidens**, a sheltered western estuary harbor linked inland toward Valeria and Austrium, and **Portus Australis**, a sheltered bay beyond the southern mountains with a valley route to Castrum Montis.
+
+The Imperium is a modern industrial state: rail, motor roads, factories, airports and waterworks stand beside Neo-Roman civic architecture in burgundy and gold, and towns gather around dependable water. Roman-inspired, but not ancient Rome.`,
+      facts: { Capital: "Austrium", Provinces: "5", Ports: "Portus Occidens, Portus Australis", Succession: "The Senate picks provincial governors' successors" },
     },
     {
       id: "imperium-forces", parent: "imperium-austriacum", type: "military", name: "Imperial Legions",
@@ -513,7 +547,7 @@ Their hierarchy:
 3. Tribe Chief
 4. The people
 
-The realm is divided into seven Jarl territories, each with a principal seat. The royal capital is **Kingshold**; see [[jarl-territories]] for the proposed map.
+The realm is divided into seven Jarl territories, each with a principal seat, and each Jarl represents all the tribes of their region to the king. The royal capital is **Kingshold**; see [[jarl-territories]].
 
 **Military:** northern forces include both humans and wolf demihumans. Their doctrine emphasizes artillery, armor, endurance, logistics and fortifications, along with wolfkin scouting and heightened senses. See [[northern-forces]].`,
       facts: { Ruler: "[[eric-berg]]", Peoples: "Humans & demihumans", "Village size": "~150–250" },
@@ -537,45 +571,54 @@ The main-setting design shows him as a roughly 1.9 m, white-haired wolf demihuma
 
 Landships are a strategic vehicle class of their own, above conventional tanks. A **Great-Cruiser** is a mobile fortress-city, logistics hub, heavy artillery platform, industrial facility and population center in one. It can carry about **70,000 people**; that is its population capacity, not its combat crew. **Frigates** are smaller and more mobile.
 
-Conventional northern tanks and aircraft are built to support landship formations; see [[northern-forces]]. Sizes, firepower, fuel and supplies are still being worked out; see [[landship-engineering]].`,
-      facts: { "Great-Cruiser capacity": "~70,000 people", Classes: "Great-Cruiser, Frigate" },
+Conventional northern tanks and aircraft are built to support landship formations; see [[northern-forces]]. The standard Great-Cruiser measures **300 × 200 × 120 m** and weighs about 300,000 tonnes fully supplied; for its size, firepower, fuel and supplies see [[landship-engineering]].`,
+      facts: { "Great-Cruiser capacity": "~70,000 people", "Great-Cruiser hull": "300 × 200 × 120 m", Classes: "Great-Cruiser, Frigate" },
     },
     {
       id: "landship-engineering", parent: "landships", type: "topic", name: "Landship Engineering",
       image: "img/landship-engineering.jpg", imageWip: true,
-      status: "Working estimates",
+      status: "Interior layout open",
       tagline: "The numbers behind the fortress-cities.",
-      summary: "Size, firepower and supply estimates for the landships. Only the ~70,000-person capacity is canon.",
-      body: `Only one number on this page is canon: a **Great-Cruiser** carries about **70,000 people**. Everything else is a working estimate or a proposed engineering model, and it can still change.
+      summary: "The standard Great-Cruiser: 300 × 200 × 120 m, about 300,000 tonnes and 70,000 people, with its gun, fuel and supply figures.",
+      body: `The figures below were accepted as the standard Great-Cruiser in December 2026. The interior layout and some engineering details are still being worked out.
 
-**Size**
+**The standard Great-Cruiser**
 
-- Great-Cruiser: about 350–600 m long, 120–250 m wide and 150–250 m high.
-- A smaller alternative of 250–400 × 100–150 × 80–120 m at about 300,000 tons also exists. The two estimates have not been reconciled.
-- Frigate: about 80–120 m long, 25–40 m wide and 35–50 m high, with roughly 1,000–5,000 people on 5–10 major levels.
-- A Great-Cruiser has roughly 100–200 times a frigate's internal volume.
+- Hull: **300 m long, 200 m wide and 120 m high**, a footprint of 60,000 m² and 7.2 million m³ of enclosed space.
+- Room for up to 24 decks at 5 m each.
+- About **70,000 people** on board. That is its population, not its combat crew.
+- About **300,000 tonnes** fully supplied, carried on **24,000 m²** of track contact: an average ground pressure of about 123 kPa. It needs surveyed routes; bridges and frozen water can't be assumed safe.
 
-**Living space**
+**Power and speed**
 
-An early sketch of a 300 × 200 × 120 m hull gives 24 decks of 5 m each. Ten of them as living space make 600,000 m²: room for 30,000 people at 20 m² each, or 60,000 at 10 m². This is a rough scale check, not a deck plan.
+The engineering is modelled as a conventional diesel-electric machine, with no magical help counted yet, so that magic's share can be defined later.
+
+- **700 MW** of generators. City services alone take about 70 MW, roughly 1 kW per person.
+- **10 km/h** for routine travel, 5 km/h when cautious, and 20 km/h on prepared, suitable routes. At 10 km/h on level ground it draws about 342.5 MW. On a 5% grade, power limits it to about 8.7 km/h.
+
+**A day on the move**
+
+- The usual day is 8 hours moving at 10 km/h and 16 hours standing: **80 km**.
+- That burns about **776 tonnes of fuel** (924,000 litres). Standing still alone costs about 338 tonnes a day.
+- 70,000 people eat about **105 tonnes of food** a day; with a 20% reserve, 126 tonnes are stocked.
+- They use **7 million litres of water** a day, 100 litres each. At 80% recycling, 1.4 million litres must still be replaced daily.
+
+**Fourteen days without resupply** take about 41,400 tonnes of supplies, counted within the ship's 300,000 tonnes: 13,042 t of fuel, 1,764 t of food, 19,600 t of replacement water and a 7,000 t working-water reserve.
 
 **Main gun**
 
-Earlier estimates give a caliber of about 3.2 m, a 90–100 m barrel and a 450-ton shell fired at 800–900 m/s. Proposed range is 40–80 km effective and 120+ km maximum, with a reload of 15–30 minutes by hand or 5–10 minutes with an autoloader.
+- Calibre about **3.2 m**, with a 90–100 m barrel.
+- A 450-tonne shell fired at 800–900 m/s, roughly 140–180 GJ of kinetic energy.
+- Range 40–80 km effective and 120+ km at most.
+- Reload 15–30 minutes by hand or 5–10 minutes with an autoloader.
+- Target yields of 90–130 tonnes of TNT for a standard shell and 180–250 for a mana shell. These come from the shell's explosive and magical charge, not from its speed alone.
 
-**Engineering model**
+**Frigates** measure about 80–120 m long, 25–40 m wide and 35–50 m high. How their people split between crew, soldiers and civilians is still open.
 
-A first model from November 2026 treats a 300,000-ton Great-Cruiser as a conventional diesel-electric machine, with no magical help yet, so that magic's share can be defined later.
-
-- 700 MW of generators. City services alone take about 70 MW, roughly 1 kW per person.
-- Routine travel at 10 km/h, 5 km/h when cautious, and 20 km/h on prepared, level routes. On a 5% grade, power limits it to about 8.7 km/h.
-- About 123 kPa of ground pressure over 24,000 m² of track contact. It needs surveyed routes; bridges and frozen water can't be assumed safe.
-- A day of 8 hours moving and 16 standing burns about 776 tons of fuel and covers 80 km. Standing still alone costs about 338 tons a day.
-- 70,000 people eat about 105 tons of food and use about 7,000 tons of water a day. At 80% recycling, 1,400 tons must still be replaced daily.
-- Fourteen days without resupply take about 41,400 tons of fuel, food and water, roughly 14% of the ship's mass.
+**Still open:** the interior layout. An early sketch gives six residential decks, while the population estimate assumed ten, and neither yet accounts for machinery, structure and corridors. Track geometry, cooling, braking, steering and weapon loads also still need a consistent design.
 
 The result is a slow fortress-city whose range depends as much on water and refuelling as on engine power.`,
-      facts: { "Canon": "~70,000 people per Great-Cruiser", "Proposed power": "700 MW", "Routine speed": "10 km/h", "Fuel per travel day": "~776 t" },
+      facts: { Hull: "300 × 200 × 120 m", Population: "~70,000", Mass: "~300,000 t", Power: "700 MW", "Routine speed": "10 km/h", "Fuel per travel day": "~776 t" },
     },
     {
       id: "alpine-tribe", parent: "northern-tribes", type: "subfaction", name: "The Alpine Tribe",
@@ -599,23 +642,23 @@ Communal hot springs and bathhouses are part of everyday life. They are built fr
       id: "astrid-vael", parent: "alpine-tribe", type: "character", name: "Astrid Vael",
       image: "img/astrid-vael.jpg", imageWip: true,
       tagline: "Keeper of the springs.",
-      summary: "A gentle wolf-demihuman bathhouse keeper of the Alpine Tribe.",
-      body: `Astrid works at and keeps one of the [[alpine-tribe|Alpine Tribe]]'s bathhouses. She is gentle, friendly, observant and patient, with a quiet confidence.
+      summary: "A gentle wolf-demihuman of the Alpine Tribe, owner of the Moonfang Springs bathhouse.",
+      body: `Astrid owns **Moonfang Springs**, one of the [[alpine-tribe|Alpine Tribe]]'s bathhouses, and keeps it herself. She is married to **Dagnar**, the bathhouse's craftsman. She is gentle, friendly, observant and patient, with a quiet confidence.
 
 She has long sandy-blonde hair, ice-blue eyes, large wolf ears and one large blonde tail with a cream tip.`,
-      facts: { Species: "Wolf demihuman", Age: "26", Height: "168 cm", Role: "Bathhouse keeper" },
+      facts: { Species: "Wolf demihuman", Age: "26", Height: "168 cm", Role: "Owner of Moonfang Springs", Husband: "Dagnar, bathhouse craftsman" },
     },
     {
       id: "jarl-territories", parent: "northern-tribes", type: "atlas", name: "The Seven Jarl Territories",
       image: "img/jarl-territories.jpg", imageWip: true,
-      status: "Working proposal",
+      status: "Tribe pairings proposed",
       tagline: "Seven Jarls, one king.",
-      summary: "A proposed map of the North: seven Jarl territories, the tribes living in them and their principal seats, with Kingshold as the royal capital.",
-      body: `The territory and tribe names are confirmed; how they are placed on the [[northern-continent]], the Jarl seats and the borders are a new map design that can still change.
+      summary: "The seven Jarl territories of the North and their seats, with Kingshold as the royal capital.",
+      body: `The territory and tribe names, the Jarl seats and where they lie on the [[northern-continent]] are settled, and the borders follow the latest maps. Only which tribe's homeland lies in which territory, as listed below, is still a proposal.
 
-A Jarl territory is a region, and a tribe is a community and cultural affiliation, not a country. Each territory holds many villages and may hold more tribes than the one named here. Tribe names don't fix a species or exclude human members. The chain of authority stays [[eric-berg]] → regional Jarls → Tribe Chiefs → the people.
+A Jarl territory is a region, and a tribe is a community and cultural affiliation, not a country. Each Jarl represents the needs and wishes of **all** the tribes in their region to the king, so a Jarl speaks for many communities, not just one tribe. Each territory holds many villages and may hold more tribes than the one named here. Tribe names don't fix a species or exclude human members. The chain of authority is [[eric-berg]] → regional Jarls → Tribe Chiefs → the people.
 
-**Proposed territories**
+**The territories**
 
 - **Highwolf**: the south-central wooded river basin below the main mountain divide. Home of the **Wolfwood Tribe**. Its seat **Kingshold** is also the royal capital, on raised ground above a major confluence, with valley roads, a rail junction and farms.
 - **Ironpelt**: the western foothills between the fjords and the central mountains. Home of the **Feralridge Tribe**. Seat **Ironstead**: metalworking, repair yards and landship-component production.
@@ -702,25 +745,27 @@ It has twelve members: **Suncrest Marches**, **Brightfield Commonwealth**, **Gle
 
 The federal capital is [[solhaven]], inside Verdant Valley Union; there is no separate capital district. [[ironspring]] lies in Thermal Basin State. Vulcanis is associated with the Phoenixes, though Phoenixes are not the Federation's ordinary majority.
 
-The twelve states keep their own identities while federal institutions coordinate between them. How powers are divided has not been worked out yet. For where each state lies, see [[southern-states]].`,
-      facts: { Members: "12 states", "Federal capital": "[[solhaven]]", Demihumans: "Large population", Present: "Internal feuds" },
+The twelve states keep their own identities while federal institutions coordinate between them. For where each state lies, see [[southern-states]].
+
+**Federal powers.** The states share one currency, whose name isn't fixed yet. The federal government can pass binding laws, as long as they don't cancel or override the states' constitutional laws: state constitutions limit what the Federation can decide. How conflicts between different state constitutions are resolved hasn't been worked out. Roads and airports carry transport across the Federation.`,
+      facts: { Members: "12 states", "Federal capital": "[[solhaven]]", Currency: "Shared federal currency", Demihumans: "Large population", Present: "Internal feuds" },
     },
     {
       id: "solhaven", parent: "southern-federation", type: "city", name: "Solhaven",
       image: "img/solhaven.jpg", imageWip: true,
       tagline: "Federal capital of the South.",
       summary: "The federal capital of the Southern Federation, inside Verdant Valley Union.",
-      body: `Solhaven is the federal capital of the [[southern-federation|Southern Federation]]. It lies within **Verdant Valley Union**, and on the proposed map it is that state's seat as well.
+      body: `Solhaven is the federal capital of the [[southern-federation|Southern Federation]]. It lies within **Verdant Valley Union** and is that state's seat as well.
 
-The working map places it on raised terraces at a river confluence in the green north-central basin, with access to a sheltered northern inlet. Federal institutions share the city with ordinary river-city life.`,
-      facts: { Role: "Federal capital", State: "Verdant Valley Union" },
+It stands on raised terraces at a river confluence in the green north-central basin, with access to a sheltered northern inlet. Federal institutions share the city with ordinary river-city life.`,
+      facts: { Role: "Federal capital and Verdant Valley Union seat", State: "Verdant Valley Union" },
     },
     {
       id: "ironspring", parent: "southern-federation", type: "city", name: "Ironspring",
       image: "img/ironspring.jpg", imageWip: true,
       tagline: "City of the Engineering Academy.",
-      summary: "A Southern Federation city, home of Ironspring's Engineering Academy.",
-      body: `Ironspring is home to the **Engineering Academy**. Students commute to it from the surrounding villages.
+      summary: "Capital of Thermal Basin State and home of Ironspring's Engineering Academy.",
+      body: `Ironspring is the capital of **Thermal Basin State**, a geothermal engineering city around a river and rail junction, and home to the **Engineering Academy**. Students commute to it from the surrounding villages, such as **Copperbrook**, where [[nessa-brindle]] grew up.
 
 **Village life around Ironspring**
 
@@ -729,30 +774,26 @@ The working map places it on raised terraces at a river confluence in the green 
 - An autumn festival celebrates the harvest.
 - Very hot summers bring a long school break.
 - Children stay close to home and help with farm chores, manual work and family-owned shops.`,
-      facts: { "Known for": "Engineering Academy", State: "Thermal Basin State", "Role (proposed)": "State capital" },
+      facts: { "Known for": "Engineering Academy", State: "Thermal Basin State", Role: "State capital", "Nearby village": "Copperbrook" },
     },
     {
       id: "nessa-brindle", parent: "ironspring", type: "character", name: "Nessa Brindle",
       image: "img/nessa-brindle.jpg",
-      status: "Working name",
       tagline: "If it's broken, she's already fixing it.",
-      summary: "A petite Corgi-demihuman engineering student specializing in military engineering and drones.",
-      body: `Nessa is a petite Corgi-demihuman woman from a village near [[ironspring]]. She has loved tinkering and repairing things since childhood, and she grew up in a lively household with several brothers and sisters.
+      summary: "A petite Corgi-demihuman engineering student from Copperbrook, specializing in military engineering and drones.",
+      body: `Nessa is a petite Corgi-demihuman woman from **Copperbrook**, a village near [[ironspring]] in Thermal Basin State. She has loved tinkering and repairing things since childhood, and she grew up in a lively household with her brothers and sisters **Garrick**, **Lina**, **Tomi** and **Pippa**.
 
 She commuted to Ironspring for school, and as a young adult she now attends **Ironspring's Engineering Academy**, specializing in military engineering and drone technology.`,
-      facts: { Species: "Corgi demihuman", Studies: "Military engineering & drones" },
+      facts: { Species: "Corgi demihuman", Home: "Copperbrook, near [[ironspring]]", Siblings: "Garrick, Lina, Tomi, Pippa", Studies: "Military engineering & drones" },
     },
     {
       id: "southern-states", parent: "southern-federation", type: "atlas", name: "States of the Federation",
       image: "img/southern-states.jpg", imageWip: true,
-      status: "Working proposal",
       tagline: "Many peoples, one federation.",
-      summary: "A proposed map of the twelve member states across the Southern Continent, from the green west to the volcanic east.",
-      body: `The twelve member names, [[solhaven]] as federal capital and [[ironspring]] in Thermal Basin State are established. The locations, borders and the other ten capitals below are new map proposals.
+      summary: "The twelve member states across the Southern Continent and their capitals, from the green west to the volcanic east.",
+      body: `The twelve states stretch across the long [[southern-continent]]: greener western lands, a western and central mountain spine, and red volcanic highlands in the east. Their borders follow the latest maps. No state belongs to a single species.
 
-The map follows the long [[southern-continent]]: greener western lands, a western and central mountain spine, and red volcanic highlands in the east. No state belongs to a single species.
-
-**Proposed states, west to east**
+**The states, west to east**
 
 1. **Suncrest Marches**: far-western headlands and coastal uplands. Capital **Dawnport**, on a sheltered western bay.
 2. **Brightfield Commonwealth**: southwestern farmland inland from the coast. Capital **Goldmeadow**, at a river confluence collecting the harvest.
@@ -831,68 +872,97 @@ Built for tropical coasts, volcanoes, deserts, forests, wetlands, islands and pi
       theme: "eastern", emblem: "img/emblems/eastern-union.png",
       image: "img/eastern-union.jpg",
       tagline: "Free cities, united by choice.",
-      summary: "A loose union of advanced city-states in the far east.",
-      body: `The Eastern Union is a loose union of advanced city-states in the far east. It trades with the South and sometimes with the North.
+      summary: "A loose union of advanced city-states in the far east, the heirs of the fallen Kōren Empire.",
+      body: `The Eastern Union is a loose union of advanced city-states in the far east, with a sizable demihuman population and comparatively few elves. It trades with the South and sometimes with the North.
 
-Like the [[southern-federation|Southern Federation]] and [[imperium-austriacum]], it is dealing with internal feuds rather than any major international war.
+**The Kōren Empire.** The region was once one empire, the **Kōren Empire**. The **Kōren Civil War** (1334–1357 GR) broke it apart into city-states built around different philosophies. They still share the currency inherited from the empire, without any imperial control.
 
-Each city-state governs its own surroundings, and no city rules the others. For the proposed map of the main city-states, see [[eastern-city-states]].`,
-      facts: { Government: "Union of city-states", Trade: "South, sometimes North", Present: "Internal feuds" },
+**Today** the city-states keep a great deal of independence and make their own laws. Their jurisdictions reach only a short way beyond the built-up cities. All the cities stay where they are; roads connect them and airports carry their logistics. Some people want to unite the city-states into one country, with the cities as its states, and others oppose it. Like the [[southern-federation|Southern Federation]] and [[imperium-austriacum]], the Union deals with internal feuds rather than any major international war.
+
+The capital is [[anomaly-city|Seiran]], while the Union assembly meets in Eastridge. For the cities and their philosophies, see [[eastern-city-states]].`,
+      facts: { Government: "Union of city-states", Capital: "[[anomaly-city|Seiran]]", "Assembly seat": "Eastridge", Predecessor: "Kōren Empire, until 1357 GR", Trade: "South, sometimes North", Present: "Internal feuds" },
     },
     {
       id: "oranjii-town", parent: "eastern-union", type: "city", name: "Mirrortide",
       image: "img/oranjii-town.jpg",
       tagline: "Where a goddess runs the pub.",
       summary: "The Japanese-inspired coastal island city of Daily Goddess, with a hilltop shrine, two bays and Oranjii's pub.",
-      body: `Mirrortide is a Japanese-inspired coastal island city and the setting of [[daily-goddess]]. It has its own residents, council, working harbor, shops, schools and streets. [[oranjii]] is part of its life, but the city isn't named after her.
+      body: `Mirrortide is a Japanese-inspired coastal city on a long island just off the southwestern coast of the [[eastern-continent]], and the setting of [[daily-goddess]]. It has its own residents, council, working harbor, shops, schools and streets. [[oranjii]] is part of its life, but the city isn't named after her.
 
-- [[oranjii]]'s shrine stands on a forested hill. The shrine is older than Oranjii herself: it is almost as old as the city.
+**Its goddesses.** The city was founded around its shrine, as is the custom in the East. Its early, strongly hedonistic community gave rise to [[akane]] first; as it grew more structured while staying playful, [[oranjii]] followed. The shrine stands on a forested hill and is almost as old as the city. Next door, on its own island, lies [[shiosaki]], whose goddess is [[shizuka]].
+
+**Living Shrine Tradition.** Civic rituals, festivals and everyday relationships with the city's living goddesses tie public life and worship together. The residents choose their leader through a ritual selection, and the candidate must also pass the local goddesses' approval: their vibe check. The exact ritual, the length of a term and what happens after a rejection haven't been decided.
+
+**The mirror tide.** At high tide under a full moon, the water reflects the moon perfectly and seems almost to glow.
+
+**Around the city**
+
+- The civic centre stands on raised ground near a bridge junction, apart from the shrine.
 - **North Bay**, a second sea, lies north of the shrine, with the city along its waterfront.
 - **Azure Bay** lies on the other side of the long urban coast.
-- A lake in the harbor district and a network of waterways with bridges connect the lake, North Bay and Azure Bay.
+- A lake in the harbor district and tidal waterways with bridges connect the lake, North Bay and Azure Bay.
 - **Kitsune Brews**, Oranjii's pub, sits on the North Bay promenade, backed by buildings.
 - Everyday Mirrortide also has a shopping street, coastal promenade, beach, harbor, sports courts, residential district and a train and ferry station.
 
-[[akane]] and the nearby shrine goddess [[shizuka]] round out the local divine community.
-
-The proposed regional map puts Mirrortide on a long island just off the southwestern coast of the [[eastern-continent]], linked by ferries. It is not automatically the same city as [[anomaly-city]].`,
-      facts: { Bays: "North Bay, Azure Bay", Pub: "Kitsune Brews", Shrine: "Hilltop Shrine, almost as old as the city" },
+Mirrortide is a different city from the Union capital, [[anomaly-city|Seiran]].`,
+      facts: { Bays: "North Bay, Azure Bay", Pub: "Kitsune Brews", Shrine: "Hilltop Shrine, almost as old as the city", Goddesses: "[[akane]], [[oranjii]]", Tradition: "Living Shrine Tradition", Neighbour: "[[shiosaki]]" },
       related: ["oranjii"],
     },
     {
-      id: "anomaly-city", parent: "eastern-union", type: "city", name: "The Island City",
+      id: "anomaly-city", parent: "eastern-union", type: "city", name: "Seiran",
       image: "img/anomaly-city.jpg", imageWip: true,
-      status: "Unnamed",
       tagline: "Neon over the water.",
-      summary: "A futuristic Japanese-inspired island city in the Eastern Union, where the Anomaly Division has its headquarters.",
-      body: `A futuristic Japanese-inspired island city in the [[eastern-union|Eastern Union]], and the setting of [[anomaly]].
+      summary: "The technologically advanced island capital of the Eastern Union, and the city of Anomaly.",
+      body: `Seiran is a technologically advanced, Japanese-inspired island city: the capital of the [[eastern-union|Eastern Union]] and the city where [[anomaly]] takes place. It is a different city from [[oranjii-town|Mirrortide]].
 
-The extranational [[anomaly-division]] keeps its headquarters here.`,
-      facts: { Headquarters: "[[anomaly-division]]", Story: "[[anomaly]]" },
+As the capital it is the Union's shared administrative and diplomatic centre, but it doesn't set the other city-states' laws; the Union assembly still meets in Eastridge. Its civic tradition is the **School of Compassionate Accord**, inspired by Buddhist compassion and attention to suffering and attachment: public service and mediation try to reduce suffering while letting differing convictions live side by side. That makes it well suited to shared administration, but it doesn't end factional conflict, ambition or secrecy.
+
+The extranational [[anomaly-division]] keeps its headquarters here; no public map shows where.`,
+      facts: { Role: "Capital of the Eastern Union", Tradition: "School of Compassionate Accord", Headquarters: "[[anomaly-division]]", Story: "[[anomaly]]" },
       related: ["anomaly-division"],
+    },
+    {
+      id: "shiosaki", parent: "eastern-union", type: "city", name: "Shiosaki",
+      tagline: "The island next door.",
+      summary: "An island city next to Mirrortide, home of the goddess Shizuka.",
+      body: `Shiosaki is a neighbouring island city of [[oranjii-town|Mirrortide]], a community of its own rather than a district of Mirrortide. Its local goddess is [[shizuka]].
+
+It shares the wider Eastern local-shrine culture. Its distance from Mirrortide, population, founding and Shizuka's domain have not been decided yet, and its exact place on the map is still to be added.`,
+      facts: { Goddess: "[[shizuka]]", Neighbour: "[[oranjii-town|Mirrortide]]" },
+      related: ["oranjii-town"],
     },
     {
       id: "eastern-city-states", parent: "eastern-union", type: "atlas", name: "City-States of the Union",
       image: "img/eastern-city-states.jpg", imageWip: true,
-      status: "Working proposal",
-      tagline: "No city above the others.",
-      summary: "A proposed map of the Eastern Union's five principal city-states, with Eastridge as the seat of the shared assembly.",
-      body: `The map uses the purple and pink [[eastern-continent]], with its coastal islands, interior mountain belt, forested valleys and river basins. The placements, borders and economic roles below are new proposals. These are the five principal city-states on the map, not the only ones.
+      tagline: "No two cities think alike.",
+      summary: "The Eastern Union's principal city-states and the civic philosophies they grew from after the Kōren Civil War.",
+      body: `The city-states lie on the purple and pink [[eastern-continent]], with its coastal islands, interior mountain belt, forested valleys and river basins. Each city's jurisdiction reaches only a short way beyond its built-up area, and borders mark jurisdictions, not species or cultures. Roads connect the cities, and airports carry their logistics.
 
-A city-state governs more than its built-up city: villages, water catchments, farmland, ports and outlying islands. Borders mark jurisdictions, not species or cultures.
+**The cities**
 
-**Proposed city-states**
+- **Eastridge**: a northern hill-and-river junction linked to the northwestern coast. It hosts the Union assembly, where member delegations meet. Hosting it doesn't make Eastridge a ruler over the others.
+- **Auralis**: a sheltered northeastern estuary and its coastal plain.
+- **Ironcrest**: a river crossing at the mountain foot below a pass, built on a valley terrace.
+- **Mistvale**: a western wooded river basin near the coast.
+- [[oranjii-town|Mirrortide]]: a long island just off the southwestern coast, home of [[oranjii]].
+- [[anomaly-city|Seiran]]: the island capital and the Union's shared administrative and diplomatic centre.
+- [[shiosaki]]: an island city next to Mirrortide, home of [[shizuka]].
 
-- **Eastridge**: a northern hill-and-river junction linked to the northwestern coast. It hosts the **Eastridge Assembly**, where member delegations meet and coordinate transport and trade. The assembly seat is not a ruler over the others.
-- **Auralis**: a northeastern estuary: advanced manufacturing, communications, sea trade and technical schools.
-- **Ironcrest**: a river crossing at the mountain foot below a pass: precision engineering, workshops and mineral-to-port logistics.
-- **Mistvale**: a western wooded river basin: water management, valley farming, research and links to the west coast.
-- [[oranjii-town|Mirrortide]]: a long island off the southwestern coast, linked by ferries: sea trade, local commerce, fishing and tourism.
+**Civic philosophies.** When the Kōren Civil War (1334–1357 GR) broke up the old empire, its successor cities organized themselves around different philosophies. These are TFU traditions inspired by real philosophies and religions, not copies of them; influences overlap, and no city's people all think alike.
 
-The Union keeps local autonomy and its internal feuds. There is no common monarchy, national capital or full federal constitution. Mainland rail and roads follow valleys and passes, and ferries serve the islands; no causeways cross the deep straits.
+- **Eastridge, Way of Civic Harmony** (inspired by Confucian ethics): public office demands education, ethical conduct and duty toward the community. The debate: when do inherited duties harden into rigid hierarchy?
+- **Auralis, School of Common Benefit** (inspired by Mohism): policies and projects are judged by their practical benefit to everyone, not just one's own circle. The debate: can measurable benefit capture culture and personal freedom?
+- **Ironcrest, Doctrine of Clear Standards** (inspired by the Chinese *fa* tradition, often called Legalism): written standards, capable administration and consistent rewards and penalties. Supporters value predictability; opponents fear concentrated power and control.
+- **Mistvale, Way of the Unforced Current** (inspired by Daoism): modest intervention, adapting to land and water, and room for communities to solve their own problems. Advanced technology fits it fine. The debate: when does restraint become failing to act?
+- **Mirrortide, Living Shrine Tradition** (inspired by Shinto): civic rituals, festivals and daily relationships with the city's living goddesses.
+- **Seiran, School of Compassionate Accord** (inspired by Buddhism): public service and mediation that try to reduce suffering while differing convictions coexist.
 
-The [[anomaly-division]]'s secret headquarters is not marked on this public map.`,
-      facts: { "Assembly seat": "Eastridge (proposed)", "Principal city-states": "5 (proposed)" },
+Shiosaki shares the wider local-shrine culture rather than a philosophy of its own.
+
+**Unite or stay apart?** Movements both for and against turning the Union into one country exist, and the philosophies don't split neatly between them. Civic duty can argue for shared institutions or for loyalty to one's own city; common benefit can support cooperation across the continent, yet question centralization that brings little benefit.
+
+The [[anomaly-division]]'s secret headquarters is not marked on any public map.`,
+      facts: { Capital: "[[anomaly-city|Seiran]]", "Assembly seat": "Eastridge", "Principal city-states": "7", Origin: "Kōren Civil War, 1334–1357 GR" },
     },
     {
       id: "eastern-forces", parent: "eastern-union", type: "military", name: "Eastern Union Forces",
@@ -1007,7 +1077,7 @@ Pantheon is not a normal army. Each operative carries specialized equipment buil
       summary: "An extranational secret organization that investigates and classifies anomalies: things that break in from outside the universe.",
       body: `Like [[pantheon]], the Anomaly Division is an **extranational secret organization**: it answers to no single nation. It investigates and classifies [[anomalies]], and its central field-and-support pair is [[ares]] and [[stella]].
 
-Its headquarters is in [[anomaly-city]], a futuristic Japanese-inspired island city in the [[eastern-union|Eastern Union]].`,
+Its headquarters is in [[anomaly-city|Seiran]], the island capital of the [[eastern-union|Eastern Union]].`,
       facts: { Nature: "Extranational, secret", Purpose: "Investigate & classify anomalies", Headquarters: "[[anomaly-city]]", "Key agents": "[[ares]], [[stella]]" },
       related: ["anomalies"],
     },
@@ -1026,7 +1096,7 @@ He is paired with [[stella]] in [[anomaly]].`,
       image: "img/stella.jpg",
       tagline: "Eyes in the system.",
       summary: "Wolf-demihuman technical and support specialist, partnered with Ares.",
-      body: `Stella is the Anomaly Division's technical and support specialist and works alongside [[ares]]. She is based at the Division's headquarters in [[anomaly-city]].
+      body: `Stella is the Anomaly Division's technical and support specialist and works alongside [[ares]]. She is based at the Division's headquarters in [[anomaly-city|Seiran]].
 
 Her runescribe version belongs to the [[tfu-fantasy]] AU.`,
       facts: { Species: "Wolf demihuman", Role: "Tech & support specialist" },
@@ -1065,8 +1135,10 @@ Archangels, among them [[michael]] and [[lucifer]] before the Fall, are vastly s
 
 His former duty was recording human history. His reality alteration is minor: he can rewrite **one line of reality at a time**.
 
-He is calm, thoughtful and compassionate, and deeply affected by Aurelia and [[oranjii]].`,
-      facts: { Kind: "Angel", Power: "Rewrites one line of reality at a time", Sister: "[[aurelia-vayn]]", Look: "Silver-white hair with crimson streaks, halo, celestial jewelry" },
+He is calm, thoughtful and compassionate, and deeply affected by Aurelia and [[oranjii]]. He watches humanity and travels across the lands; he met Oranjii on those journeys, and their personalities clicked.
+
+**Eyes.** His eye colour changes with his form: blue in his first form, blue-yellow in his second, and blue-red when he fights with his weapon. In his final form the blue-yellow blends with the gold of his celestial markings.`,
+      facts: { Kind: "Angel", Power: "Rewrites one line of reality at a time", Sister: "[[aurelia-vayn]]", Look: "Silver-white hair with crimson streaks, halo, celestial jewelry", Eyes: "Blue, blue-yellow, blue-red in combat, gold-touched in his final form" },
       related: ["oranjii"],
     },
     {
@@ -1100,7 +1172,13 @@ Her stories follow her travels on Earth: everyday encounters, all while keeping 
       summary: "Gods born from local faith. They grow stronger through worship, but can never challenge the higher angels.",
       body: `Local gods come from local faith and grow stronger through faith and worship. They can never become powerful enough to challenge the higher angels.
 
-Gods can take part in ordinary life and keep local relationships, shrines and communities. [[oranjii]] is the central example.`,
+Gods can take part in ordinary life and keep local relationships, shrines and communities. [[oranjii]] is the central example.
+
+**How a local god is born.** In the Eastern tradition it is normal to build a shrine as the foundation of a new city, and that founding shrine marks the birth of a local god. The personality and culture of the people living there decide the god's domains. As a community changes, it can give rise to another god, without replacing the first.
+
+[[oranjii-town|Mirrortide]] is the example. It began with a strongly hedonistic culture, and [[akane]] arose first, reflecting that early community. As the population grew, its character became more structured while staying playful, and that change produced [[oranjii]] as a second goddess. Both were born close to the city's founding, Akane first.
+
+This is how local gods come about. Angels are different: they were created by God.`,
     },
     {
       id: "oranjii", parent: "local-gods", type: "character", name: "Oranjii",
@@ -1111,9 +1189,18 @@ Gods can take part in ordinary life and keep local relationships, shrines and co
 
 She enjoys sports and quiet nights, and she runs her own pub. **Kitsune Brews** is her favourite beer.
 
-Her shrine in [[oranjii-town|Mirrortide]] existed before she did and is almost as old as the city. Who first built it, and how she came to be bound to it, hasn't been revealed.
+**Origin.** Her shrine in [[oranjii-town|Mirrortide]] existed before she did and is almost as old as the city. Her older sister [[akane]] was born first, from the young city's hedonistic culture. As the population grew, the community became more structured while staying playful, and that change gave rise to Oranjii. Both goddesses were born close to the city's founding (see [[local-gods]]).
 
-In a fight she summons a **katana of blue spiritual flame**, which she can summon again if it breaks. Her fighting style includes area and crowd control.`,
+**Her katana.** In a fight she summons a **katana of blue spiritual flame**, which she can summon again if it breaks. Her fighting style includes area and crowd control. The blade's form follows her mood:
+
+- **Base Form:** her usual blade. No particular mood is tied to it.
+- **Crowd Control Form:** she's having fun, and the fight feels like a grand dance.
+- **Wild Flame Form:** anger.
+- **Shrine Form:** she has her emotions under control.
+- **Reforged Form:** she is very serious.
+- **Ceremonial Form:** a version she can call on during ceremonies.
+
+The forms express how she feels; they are not upgrades she unlocks one after another.`,
       facts: {
         Kind: "Fox goddess",
         Height: "156 cm",
@@ -1128,8 +1215,10 @@ In a fight she summons a **katana of blue spiritual flame**, which she can summo
       id: "akane", parent: "local-gods", type: "character", name: "Akane",
       image: "img/akane.jpg",
       tagline: "The wandering older sister.",
-      summary: "Oranjii's older sister: a wandering, teasing fox goddess.",
+      summary: "Oranjii's older sister: a wandering, teasing fox goddess, born first from Mirrortide's early, pleasure-loving community.",
       body: `Akane is [[oranjii]]'s older sister, a wandering fox goddess. She is taller and more mature than Oranjii, with an indulgent, flirtatious, teasing big-sister presence.
+
+She was the first goddess of [[oranjii-town|Mirrortide]]. The young city had a strongly hedonistic culture, and Akane arose from it, embodying its pleasure-seeking, indulgent side. Oranjii came later, as the city grew. See [[local-gods]].
 
 She wears weathered shrine-style layers in white, charcoal and deep red, with torn hems, a patterned haori, ropes, bells, beads and bottle charms.`,
       facts: { Kind: "Fox goddess", Look: "Long orange hair, blue eyes, white fox ears and tail" },
@@ -1137,8 +1226,11 @@ She wears weathered shrine-style layers in white, charcoal and deep red, with to
     {
       id: "shizuka", parent: "local-gods", type: "character", name: "Shizuka",
       image: "img/shizuka.jpg",
-      summary: "Modest goddess of a shrine near Oranjii's.",
-      facts: { Kind: "Shrine goddess" },
+      summary: "Local goddess of Shiosaki, the island city next to Mirrortide.",
+      body: `Shizuka is the local goddess of [[shiosaki]], an island city next to [[oranjii-town|Mirrortide]]. She is part of the local divine community around [[oranjii]] and [[akane]].
+
+Her exact domain and wider story have not been developed yet.`,
+      facts: { Kind: "Shrine goddess", City: "[[shiosaki]]" },
     },
 
     {
@@ -1159,16 +1251,20 @@ She wears weathered shrine-style layers in white, charcoal and deep red, with to
 
 Demons do **not** have true reality-rewriting authority. Even the Lords of Hell use specialized demonic magic rather than rewriting reality's foundational rules. That magic can still affect outcomes, probability, perception, matter, souls and conditions, and its methods vary by demon type and lineage.
 
-The seven sins tied to the Lords are Pride, Wrath, Greed, Envy, Lust, Gluttony and Sloth.`,
-      facts: { Ruler: "[[lucifer]]", Tiers: "7" },
+The seven sins tied to the Lords are Pride, Wrath, Greed, Envy, Lust, Gluttony and Sloth. Five Lords of Hell are named: **Vorak**, **Mammon**, **Asmodea**, **Beelzegor** and **Belphegor**. [[lucifer]] is associated with Pride while standing above the Lords. Which Lord holds which sin, and the full roster of seven, are not settled yet.
+
+**The original gate.** Hell once had a gate into this world. It stood where the great Concordant Sea now lies, in the middle of the [[central-continent]], and was closed by a desperate final war of everyone who lived on Terra: the War of the Last Gate. The calendar counts from that closing (see [[timeline]]). Closing the gate did not end Hell, nor every other way it might reach the world.`,
+      facts: { Ruler: "[[lucifer]]", Tiers: "7", "Named Lords": "Vorak, Mammon, Asmodea, Beelzegor, Belphegor" },
     },
     {
       id: "lucifer", parent: "hell", type: "character", name: "Lucifer",
       image: "img/lucifer.jpg",
       tagline: "The Fallen.",
       summary: "The fallen Archangel at Hell's summit.",
-      body: `Lucifer stands at the top of [[hell]]. He is exceptional because he is a fallen archangel, not an ordinary demon who rose through the ranks. No other infernal being inherits his celestial authority.`,
-      facts: { Kind: "Fallen Archangel", Rank: "Summit of Hell" },
+      body: `Lucifer stands at the top of [[hell]]. He is exceptional because he is a fallen archangel, not an ordinary demon who rose through the ranks. No other infernal being inherits his celestial authority.
+
+He is associated with Pride, but he stands above the Lords of Hell rather than being one of them.`,
+      facts: { Kind: "Fallen Archangel", Rank: "Summit of Hell", Sin: "Pride" },
     },
 
     {
@@ -1205,7 +1301,9 @@ Humans do have mana; what they lack is the natural ability to manipulate it dire
 - The [[elven-empire|Elven Empire]] runs its magi-tech, skyships and interdimensional infrastructure on mana crystals.
 - Northern engineering combines conventional and magical technology, most visibly in the [[landships]].
 
-**Space and dimensions.** Small, self-sufficient colonies exist on planets within the solar system. **Faster-than-light travel is impossible.** Elven interdimensional travel is a separate thing and does not allow FTL space travel.`,
+**Space and dimensions.** Small, self-sufficient colonies exist on planets within the solar system. **Faster-than-light travel is impossible.** Elven interdimensional travel is a separate thing and does not allow FTL space travel.
+
+**Learning magic.** Mage schools under specialist, state control belong mainly to the [[elven-empire|Elven Empire]]. In demihuman nations, magic is simply a subject in ordinary school. The exact rules and how they are enforced are still to be developed.`,
       facts: { "Mana crystals": "Form over centuries from returned mana", FTL: "Impossible" },
     },
     {
@@ -1252,15 +1350,25 @@ A typical large battle pitted a smaller force of elite Elven fighters and skyshi
       id: "timeline", parent: "tfu", type: "topic", name: "Timeline",
       image: "img/timeline.jpg", imageWip: true,
       tagline: "Anchors in deep time.",
-      summary: "Key moments, from before the first human to the present day.",
-      body: `- **Before the first human:** God creates [[lucian-vayn]] and [[aurelia-vayn]].
-- **Before ancient human civilizations:** the [[emperor]] already exists.
+      summary: "Key moments, from before the first human to 1678 GR, the present day.",
+      body: `**Gate Reckoning.** Terra counts its years in **Gate Reckoning (GR)**, from the closing of the original gate to [[hell]]. A desperate final war of everyone who lived on Terra, the **War of the Last Gate**, shut it. The gate stood where the great inland **Concordant Sea** now lies, in the middle of the [[central-continent]].
+
+- **Year 0 GR:** the original Hell gate is closed, ending the War of the Last Gate. When the war began is not recorded.
+- **1334–1357 GR:** the **Kōren Civil War** breaks the old Eastern empire into the city-states of the [[eastern-union|Eastern Union]].
+- **1523–1560 GR:** the **last world war**. It ends with no real winner.
+- **1678 GR:** the present day, 321 years after the Eastern civil war and 118 years after the last world war.
+
+**Deep-time anchors.** These are relative to Earth's history and haven't been converted into Gate Reckoning years.
+
+- **Before the first human:** God creates [[lucian-vayn]] and [[aurelia-vayn]].
+- **Before ancient human civilizations:** the Emperor, [[emperor|Aetharion Vaelthar]], already exists.
 - **Early elven history:** the separate elven tribes suffer expansion and war. The future Emperor learns from humans and demihumans and unites the elves.
 - **The imperial rivalry:** competition with the [[imperium-austriacum]] over territory and resources speeds up unification.
 - **Around the Fall of Rome:** [[lillith]] comes into existence.
 - **Shortly before the Templars are founded:** [[victoria]] is born.
 - **At least 300 years ago:** [[aurelian]] begins his seclusion in his workshop.
-- **The present day:** no major international wars; internal feuds in three blocs; covert operations against anomalies; interdimensional elven activity; small solar-system colonies.`,
+- **The present day (1678 GR):** no major international wars; internal feuds in three blocs; covert operations against anomalies; interdimensional elven activity; small solar-system colonies.`,
+      facts: { "Current year": "1678 GR", "Year 0": "Closing of the Hell gate", "Last world war": "1523–1560 GR" },
     },
 
     // =====================================================================
@@ -1278,7 +1386,7 @@ A typical large battle pitted a smaller force of elite Elven fighters and skyshi
       theme: "elven",
       image: "img/elven-eagle.jpg",
       summary: "Victoria: drama, mystery, action, imperial diplomacy and skyship leadership.",
-      body: `A story of drama, mystery and action that follows [[victoria]] through imperial diplomacy and skyship command. It also features [[lillith]], [[aurelian]] and the [[emperor]].`,
+      body: `A story of drama, mystery and action that follows [[victoria]] through imperial diplomacy and skyship command. It also features [[lillith]], [[aurelian]] and the Emperor, [[emperor|Aetharion Vaelthar]].`,
       facts: { Lead: "[[victoria]]" },
     },
     {
@@ -1289,13 +1397,13 @@ A typical large battle pitted a smaller force of elite Elven fighters and skyshi
       body: `A mystery, horror and action manga following [[ares]] and [[stella]] of the [[anomaly-division|Anomaly Division]] as they face [[anomalies]], with help that arrives unseen.
 
 [[pantheon|Pantheon]] operatives stay in the shadows. [[mercury]] might save the pair with a single sniper shot against an overwhelming threat, and [[anubis]] is only hinted at by corridors that are already cleared when they arrive.`,
-      facts: { Leads: "[[ares]] & [[stella]]", Genre: "Mystery / horror / action" },
+      facts: { Leads: "[[ares]] & [[stella]]", Setting: "[[anomaly-city|Seiran]], the Eastern Union capital", Genre: "Mystery / horror / action" },
     },
     {
       id: "daily-goddess", parent: "tfu", type: "story", name: "Daily Goddess",
       theme: "eastern",
       image: "img/daily-goddess.jpg",
-      summary: "Oranjii: everyday divine life, comedy and slice of life in a small coastal town.",
+      summary: "Oranjii: everyday divine life, comedy and slice of life in the coastal city of Mirrortide.",
       body: `A slice-of-life comedy about the everyday life of [[oranjii]], her love of humanity, and her local community in [[oranjii-town]]. [[lucian-vayn]] drops by as an occasional guest.`,
       facts: { Lead: "[[oranjii]]", Genre: "Comedy / slice of life" },
     },
@@ -1352,15 +1460,10 @@ It is **a separate continuity**: nothing here automatically applies to the main 
 
 His story is lonely and somber: long journeys, interventions he chooses himself, and desperate last stands.
 
-**Dynamic sight.** His eye colors change with what he perceives:
-
-- **Both red:** travel and vigilance; danger, hostile intent, demonic residue.
-- **One red, one blue:** engaging with people, or investigating the paranormal.
-- **Blue-dominant:** mana, illusions, curses, magical traces, dimensional distortions.
-- **Mixed red and blue:** the moment of decision, committing to action.
+**Eyes.** His eyes are always blue and red, with no fixed side for either colour.
 
 His journey passes through Greyhaven and **The Village Without Bells**, and a broken gateway connects it to [[lillith]]'s larger imperial and dimensional conflict.`,
-      facts: { Weapon: "Two-handed greatsword", Look: "Silver-white hair with red streaks; black layered outfit, silver armor, black cape with gold celestial motifs", Story: "[[wandering-knight-story]]" },
+      facts: { Weapon: "Two-handed greatsword", Look: "Silver-white hair with red streaks; black layered outfit, silver armor, black cape with gold celestial motifs", Eyes: "Always blue and red", Story: "[[wandering-knight-story]]" },
       related: ["lucian-vayn"],
     },
     {
